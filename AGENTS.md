@@ -12,8 +12,6 @@
 - `_layouts/post.html`：博客文章布局。
 - `_site/`：Jekyll 构建结果，不手动编辑。
 
-`tempFile/` 和 `onenote-md/` 只作为临时导入目录使用，不提交。导入完成后保留 `notes/` 与 `assets/notes/` 即可。
-
 ## 内容规范
 
 - 笔记遵守 `docs/note-standard.md`。

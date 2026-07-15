@@ -36,7 +36,7 @@ next_note_url: "/notes/ds/03-stack-queue-array/"
 
 **缺点：**
 
-平均时间复杂度：O(n)
+平均时间复杂度：$O(n)$
 
 插入平均移动n/2个元素，删除平均移动（n-1）/2个元素，需要连续分配空间。
 
@@ -44,21 +44,19 @@ next_note_url: "/notes/ds/03-stack-queue-array/"
 
 **定义：**
 
-`typedef struct Sqlist{`
+```c
+typedef struct Sqlist{
+    int data[maxSize];
+    int length;
+}Sqlist;
+```
 
-`    ``int data[maxSize];`
-
-`    ``int length;`
-
-`}Sqlist;`
-
-` `
-
-`SqList L;`
-
-`L.data=(ElemType*)malloc(sizeof(ElemType)*MaxSize); //C``语言 `
-
-`L.data=new ElemType[MaxSize]; //C++ `` ``int *A=new int[n];`
+```c
+SqList L;
+L.data=(ElemType*)malloc(sizeof(ElemType)*MaxSize); //C 语言
+L.data=new ElemType[MaxSize]; //C++
+int *A=new int[n];
+```
 
 ### 链式表示：
 
@@ -68,19 +66,15 @@ next_note_url: "/notes/ds/03-stack-queue-array/"
 
 **定义：**
 
-`typedef struct LNode{`
+```c
+typedef struct LNode{
+    int data;
+    struct LNode *next;
+}LNode, *Linklist;
 
-`    ``int data;`
-
-`    ``struct LNode *next;`
-
-`}LNode``，``*Linklist``;`
-
-`Linklist`` L;``//``定义链表`
-
-`Lnode *p``；``//``定义结点`
-
-` `
+Linklist L; //定义链表
+Lnode *p; //定义结点
+```
 
 双链表
 
@@ -92,7 +86,7 @@ next_note_url: "/notes/ds/03-stack-queue-array/"
 
 循环双链表
 
-**判空：头结点前驱和后继都是指向头结点（h-\>prior=h-\>next=h）。**
+**判空：头结点前驱和后继都是指向头结点（h->prior=h->next=h）。**
 
 静态链表
 
@@ -100,13 +94,12 @@ next_note_url: "/notes/ds/03-stack-queue-array/"
 
 **定义：**
 
-`typedef struct{`
-
-`    ``int data;`
-
-`    ``int next;`
-
-`} ``SLinkList[Maxsize]``;`
+```c
+typedef struct{
+    int data;
+    int next;
+} SLinkList[Maxsize];
+```
 
 **顺序表和链表对比：**
 

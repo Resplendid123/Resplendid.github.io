@@ -76,25 +76,18 @@ toc:
 
 **定义：**
 
-`typedef struct {`
+```c
+typedef struct {
+    int no; // 顶点编号
+    char info; // 顶点的其他信息
+}VertexType; // 顶点类型
 
-`    ``int no;``  ``// ``顶点编号`
-
-`    ``char info;``  ``// ``顶点的其他信息`
-
-`}VertexType;``  ``// ``顶点类型`
-
-` `
-
-`typedef struct {`
-
-`    ``int edges[maxSize][maxSize];``  ``// ``边表，有权图将``int``改为``float`
-
-`    ``int ``vexnum``, ``arcnum``;``  `` `
-
-`    ``VertexType vex[maxSize];``  ``// ``顶点表`
-
-`}MGraph;``  `
+typedef struct {
+    int edges[maxSize][maxSize]; // 边表，有权图将 int 改为 float
+    int vexnum, arcnum;
+    VertexType vex[maxSize]; // 顶点表
+}MGraph;
+```
 
 ### 邻接表
 
@@ -108,35 +101,23 @@ toc:
 
 **定义 ：**
 
-`typedef struct ArcNode{`
+```c
+typedef struct ArcNode{
+    int adjvex; // 该边所指向的顶点的位置
+    struct ArcNode *nextarc; // 指向下一条边的指针
+    int info; // 该边的相关信息（如权值）
+}ArcNode;
 
-`    ``int adjvex;``  ``// ``该边所指向的顶点的位置`
+typedef struct {
+    char data; // 顶点信息
+    ArcNode *firstarc; // 指向第一条边的指针
+}VNode;
 
-`    ``struct ArcNode *nextarc;``  ``// ``指向下一条边的指针`
-
-`    ``int info;``  ``// ``该边的相关信息（如权值）`
-
-`}ArcNode;`
-
-` `
-
-`typedef struct {`
-
-`    ``char data;``  ``// ``顶点信息`
-
-`    ``ArcNode *firstarc;``  ``// ``指向第一条边的指针`
-
-`}VNode;`
-
-` `
-
-`typedef struct{`
-
-`    ``VNode adjlist[maxSize];``  ``// ``邻接表`
-
-`   `` ``int vexnum, arcnum;``  `
-
-`}AGraph;``  ``// ``图的邻接表类型`
+typedef struct{
+    VNode adjlist[maxSize]; // 邻接表
+    int vexnum, arcnum;
+}AGraph; // 图的邻接表类型
+```
 
 ### 十字链表
 
@@ -187,133 +168,86 @@ toc:
 
 **代码：**
 
-`bool visited[MAX_VERTEX_NUM];`
-
-`void BFSTraverse(Gragh G){`
-
-`for(i=0;i<G.vexnum;++i){`
-
-`visited[i]=0;`
-
-`}`
-
-`InitQueue(Q);`
-
-`for(i=0;i<G.vexnum;i++){`
-
-`if(!visited[i]){``     ``//``对每个连通分量调用一次``BFS`
-
-`BFS(G,i);`
-
-`}`
-
-`}`
+```c
+bool visited[MAX_VERTEX_NUM];
+void BFSTraverse(Gragh G){
+    for(i=0;i<G.vexnum;++i){
+        visited[i]=0;
+    }
+    InitQueue(Q);
+    for(i=0;i<G.vexnum;i++){
+        if(!visited[i]){ //对每个连通分量调用一次BFS
+            BFS(G,i);
+        }
+    }
+}
+```
 
 **邻接矩阵实现BFS：**
 
-`void BFS(MGragh G``，``int i){`
-
-`printf("%d",G.vex[i].no)`
-
-`visited[i]=1;`
-
-`Enqueue(Q,i);`
-
-`while(!isEmpty(Q)){`
-
-`Dequeue(Q,v);`
-
-`for(w=0;w<G.vexnum;w++){`
-
-`if(visited[w]==0 && G.edge[v][w]==1){`
-
-`printf("%d",G.vex[w].no)`
-
-`visited[w]=1;``     `
-
-`EnQueue(Q,w);`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
+```c
+void BFS(MGragh G, int i){
+    printf("%d",G.vex[i].no)
+    visited[i]=1;
+    Enqueue(Q,i);
+    while(!isEmpty(Q)){
+        Dequeue(Q,v);
+        for(w=0;w<G.vexnum;w++){
+            if(visited[w]==0 && G.edge[v][w]==1){
+                printf("%d",G.vex[w].no)
+                visited[w]=1;
+                EnQueue(Q,w);
+            }
+        }
+    }
+}
+```
 
 **邻接表实现BFS：**
 
-`void BFS(ALGragh G``，``int i){`
-
-`printf("%c",G.adjlist[i].data)`
-
-`visited[i]=1;`
-
-`Enqueue(Q,i);`
-
-`while(!isEmpty(Q)){`
-
-`Dequeue(Q,v);`
-
-`for(p=G.adjlist[v].firstarc;p!=NULL;p=p->nextarc){`
-
-`w=p->adjvex;`
-
-`if(visited[w]==0){`
-
-`printf("%c",G.adjlist[w].data)`
-
-`visited[w]=1;``     `
-
-`EnQueue(Q,w);`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
+```c
+void BFS(ALGragh G, int i){
+    printf("%c",G.adjlist[i].data)
+    visited[i]=1;
+    Enqueue(Q,i);
+    while(!isEmpty(Q)){
+        Dequeue(Q,v);
+        for(p=G.adjlist[v].firstarc;p!=NULL;p=p->nextarc){
+            w=p->adjvex;
+            if(visited[w]==0){
+                printf("%c",G.adjlist[w].data)
+                visited[w]=1;
+                EnQueue(Q,w);
+            }
+        }
+    }
+}
+```
 
 ### BFS求解单源最短路径：
 
 ### 前提：权值相等或者无权图，不适用于有权图。
 
-`void BFS_Min_Distance(Gragh G,int u){`
-
-`for(i==0;i<G.vexnum;++i){`
-
-`dist[i]=0x3f;`
-
-`}`
-
-`visited[u]=1;`
-
-`dist[u]=0;`
-
-`EnQueue(Q,u);`
-
-`while(isEmpty(Q)){`
-
-`DeQueue(Q,u);`
-
-`for(w=FirstNeighbor(G,u);w>=0;w=NextNeighbor(G,u,w)){`
-
-`if(!visited[w]){`
-
-`visited[w]=true;`
-
-`dist[w]=dist[u]+1;`
-
-`EnQueue(Q,w);`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
+```c
+void BFS_Min_Distance(Gragh G,int u){
+    for(i==0;i<G.vexnum;++i){
+        dist[i]=0x3f;
+    }
+    visited[u]=1;
+    dist[u]=0;
+    EnQueue(Q,u);
+    while(isEmpty(Q)){
+        DeQueue(Q,u);
+        for(w=FirstNeighbor(G,u);w>=0;w=NextNeighbor(G,u,w)){
+            if(!visited[w]){
+                visited[w]=true;
+                dist[w]=dist[u]+1;
+                EnQueue(Q,w);
+            }
+        }
+    }
+}
+```
 
 ### 深度优先：
 
@@ -325,67 +259,48 @@ toc:
 
 **代码：**
 
-`bool visited[MAX_VERTEX_NUM];`
-
-`void DFSTraverse(Gragh G){`
-
-`for(i=0;i<G.vexnum;++i){`
-
-`visited[i]=0;`
-
-`}`
-
-`for(i=0;i<G.vexnum;i++){`
-
-`if(!visited[i]){``     ``//``对每个连通分量调用一次``DFS`
-
-`DFS(G,i);`
-
-`}`
-
-`}`
+```c
+bool visited[MAX_VERTEX_NUM];
+void DFSTraverse(Gragh G){
+    for(i=0;i<G.vexnum;++i){
+        visited[i]=0;
+    }
+    for(i=0;i<G.vexnum;i++){
+        if(!visited[i]){ //对每个连通分量调用一次DFS
+            DFS(G,i);
+        }
+    }
+}
+```
 
 **邻接矩阵实现：**
 
-`void DFS(MGragh G``，``int i){`
-
-`printf("%d",G.vex[i].no)`
-
-`visited[i]=1;`
-
-`for(j=0;j<G.vexnum;j++){`
-
-`if(visited[j]==0 && G.edge[i][j]==1){`
-
-`DFS(G,j);`
-
-`}`
-
-`}`
-
-`}`
+```c
+void DFS(MGragh G, int i){
+    printf("%d",G.vex[i].no)
+    visited[i]=1;
+    for(j=0;j<G.vexnum;j++){
+        if(visited[j]==0 && G.edge[i][j]==1){
+            DFS(G,j);
+        }
+    }
+}
+```
 
 **邻接表实现：**
 
-`void DFS(ALGragh G``，``int i){`
-
-`printf("%c",G.adjlist[i].data)`
-
-`visited[i]=1;`
-
-`for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){`
-
-`j=p->adjvex;`
-
-`if(visited[j]==0){`
-
-`DFS(G,j);`
-
-`}`
-
-`}`
-
-`}`
+```c
+void DFS(ALGragh G, int i){
+    printf("%c",G.adjlist[i].data)
+    visited[i]=1;
+    for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){
+        j=p->adjvex;
+        if(visited[j]==0){
+            DFS(G,j);
+        }
+    }
+}
+```
 
 有向图连通图分为强连通和非强连通的，与连通分量数量是有关的。非强连通图，若从起始顶点到其他顶点都有路径才能生成深度优先生成树，而且只需调用一次DFS/BFS，否则DFS/BFS调用次数和起始顶点有关，且是生成森林。强连通图，则从任意顶点开始都只需一次DFS/BFS就能生成深度优先生成树。
 
@@ -407,9 +322,9 @@ toc:
 
 ![]({{ '/assets/notes/ds/image011.png' | relative_url }})
 
-1、初始化生成树的边集A为空集：O(1)
+1、初始化生成树的边集A为空集：$O(1)$
 
-2、对集合中的每一个顶点，都将它的集合初始化为自身：O(V)
+2、对集合中的每一个顶点，都将它的集合初始化为自身：$O(V)$
 
 3、将边按权值进行排序：O(ElogE）
 
@@ -443,71 +358,41 @@ path：表示从源点到顶点i之间最短路径的前驱结点。算法最后
 
 **代码：**
 
-`void Dijkstra(MGraph ``G``, int v, int dist[], int path[]) {`
-
-`int final[maxSize];`
-
-`int min, i, j, k;`
-
-`for (i = 0; i < G.vexnum; ++i) {`
-
-`dist[i] = G.edges[v][i];`
-
-`final[i] = 0;``        `
-
-`if (G.edges[v][i] < INF) {``          `
-
-`path[i] = v;`
-
-`}`
-
-`else {`
-
-`path[i] = -1;`
-
-`}`
-
-`}`
-
-`final[v] = 1;`
-
-`path[v] = -1;`
-
-`//``算法一共``num-1``轮`
-
-`for (i = 0; i < G.vexnum-1; ++i) {`
-
-`min = INF;`
-
-`f``or (j = 0; j < G.vexnum; ++j) {``    ``//``在未找到最短路径的顶点中，找到距离源点最近的顶点``k`
-
-`if (final[j] == 0 && dist[j] < min) {`
-
-`k = j;`
-
-`min = dist[j];`
-
-`}`
-
-`}`
-
-`final[k] = 1; `
-
-`for (j = 0; j < G.vexnum; ++j) {``    ``//``更新未取得最短路径的顶点的最短路径和前驱。`
-
-`if (final[j] == 0 && dist[k]+G.edges[k][j] < dist[j]) {`
-
-`dist[j] = dist[k] + G.edges[k][j];`
-
-`path[j] = k;`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
+```c
+void Dijkstra(MGraph G, int v, int dist[], int path[]) {
+    int final[maxSize];
+    int min, i, j, k;
+    for (i = 0; i < G.vexnum; ++i) {
+        dist[i] = G.edges[v][i];
+        final[i] = 0;
+        if (G.edges[v][i] < INF) {
+            path[i] = v;
+        }
+        else {
+            path[i] = -1;
+        }
+    }
+    final[v] = 1;
+    path[v] = -1;
+    //算法一共num-1轮
+    for (i = 0; i < G.vexnum-1; ++i) {
+        min = INF;
+        for (j = 0; j < G.vexnum; ++j) { //在未找到最短路径的顶点中，找到距离源点最近的顶点k
+            if (final[j] == 0 && dist[j] < min) {
+                k = j;
+                min = dist[j];
+            }
+        }
+        final[k] = 1;
+        for (j = 0; j < G.vexnum; ++j) { //更新未取得最短路径的顶点的最短路径和前驱
+            if (final[j] == 0 && dist[k]+G.edges[k][j] < dist[j]) {
+                dist[j] = dist[k] + G.edges[k][j];
+                path[j] = k;
+            }
+        }
+    }
+}
+```
 
 **Floyd求任意顶点间最短路径：**
 
@@ -517,45 +402,28 @@ path：表示从源点到顶点i之间最短路径的前驱结点。算法最后
 
 **代码：**
 
-`void Floyd(MGraph G, int path[][maxSize]) {`
-
-`int i, j, k;`
-
-`int A[maxSize][maxSize];`
-
-`for (i = 0; i < G.vexnum; ++i) {`
-
-`for (j = 0; j < G.``vexnum``; ++j) {`
-
-`A[i][j] = G.edges[i][j];`
-
-`path[i][j] = -1;`
-
-`}`
-
-`}`
-
-`for (k = 0; k < ``G.vexnum``; ++k) {`
-
-`for (i = 0; i < ``G.vexnum``; ++i) {`
-
-`for (j = 0; j < ``G.vexnum``; ++j) {`
-
-`if (A[i][j] > A[i][k] + A[k][j]) {`
-
-`A[i][j] = A[i][k] + A[k][j];`
-
-`path[i][j] = k;`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
+```c
+void Floyd(MGraph G, int path[][maxSize]) {
+    int i, j, k;
+    int A[maxSize][maxSize];
+    for (i = 0; i < G.vexnum; ++i) {
+        for (j = 0; j < G.vexnum; ++j) {
+            A[i][j] = G.edges[i][j];
+            path[i][j] = -1;
+        }
+    }
+    for (k = 0; k < G.vexnum; ++k) {
+        for (i = 0; i < G.vexnum; ++i) {
+            for (j = 0; j < G.vexnum; ++j) {
+                if (A[i][j] > A[i][k] + A[k][j]) {
+                    A[i][j] = A[i][k] + A[k][j];
+                    path[i][j] = k;
+                }
+            }
+        }
+    }
+}
+```
 
 可以将邻接矩阵权值都改为相反数，利用Floyd求解最长路径长度。
 
@@ -589,51 +457,31 @@ path：表示从源点到顶点i之间最短路径的前驱结点。算法最后
 
 **代码：**
 
-`bool`` Top``o``Sort(``AL``Graph G) {`
-
-`InitStack(S);`
-
-`int i;`
-
-`for(int i=0;i<G.vexnum;i++){`
-
-`if(indegree[i]==0){``    ``//``适合逆邻接表`
-
-`Push(S,i);`
-
-`}`
-
-`}`
-
-`int count=0;`
-
-`while(!isEmpty(S)){`
-
-`Pop(S,i);`
-
-`printf("%d",i);`
-
-`count++;``     ``//``记录已经输出顶点数`
-
-`for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){`
-
-`v=p->adjvex;`
-
-`if((--indegree[v])==0){`
-
-`Push(S,v);`
-
-`}`
-
-`}`
-
-`}`
-
-`if(count<G.vexnum) return false;``   ``//``图中有回路`
-
-`else return true;`
-
-`}`
+```c
+bool TopoSort(ALGraph G) {
+    InitStack(S);
+    int i;
+    for(int i=0;i<G.vexnum;i++){
+        if(indegree[i]==0){ //适合逆邻接表
+            Push(S,i);
+        }
+    }
+    int count=0;
+    while(!isEmpty(S)){
+        Pop(S,i);
+        printf("%d",i);
+        count++; //记录已经输出顶点数
+        for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){
+            v=p->adjvex;
+            if((--indegree[v])==0){
+                Push(S,v);
+            }
+        }
+    }
+    if(count<G.vexnum) return false; //图中有回路
+    else return true;
+}
+```
 
 **利用深度优先搜索实现拓扑排序：**
 
@@ -641,51 +489,32 @@ path：表示从源点到顶点i之间最短路径的前驱结点。算法最后
 
 **代码：**
 
-`bool visited[MAX_VERTEX_NUM];`
+```c
+bool visited[MAX_VERTEX_NUM];
+void DFSTraverse(Gragh G){
+    for(i=0;i<G.vexnum;++i){
+        visited[i]=0;
+    }
+    time=0;
+    for(i=0;i<G.vexnum;i++){
+        if(!visited[i]){
+            DFS(G,i);
+        }
+    }
+}
 
-`void DFSTraverse(Gragh G){`
-
-`for(i=0;i<G.vexnum;++i){`
-
-`visited[i]=0;`
-
-`}`
-
-`time=0``；`
-
-`for(i=0;i<G.vexnum;i++){`
-
-`if(!visited[i]){``     `
-
-`DFS(G,i);`
-
-`}`
-
-`}`
-
-` `
-
-`void DFS(ALGragh G``，``int i){`
-
-`visited[i]=1;`
-
-`for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){`
-
-`j=p->adjvex;`
-
-`if(visited[j]==0){`
-
-`DFS(G,j);`
-
-`}`
-
-`}`
-
-`time++;``      ``//``若直接``printf``，就是逆拓扑排序`
-
-`finishTime[i]=time;`
-
-`}`
+void DFS(ALGragh G, int i){
+    visited[i]=1;
+    for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){
+        j=p->adjvex;
+        if(visited[j]==0){
+            DFS(G,j);
+        }
+    }
+    time++; //若直接printf，就是逆拓扑排序
+    finishTime[i]=time;
+}
+```
 
 **逆拓扑排序：**
 

@@ -1,0 +1,27 @@
+{%- comment -%}
+  Include MathJax on pages that opt in via `math: true` front matter.
+  Mirrors the configuration used by the upstream compendium site so that
+  inline `$...$` and display `$$...$$` math renders identically.
+{%- endcomment -%}
+{%- if page.math == true -%}
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]],
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+        processEscapes: true,
+        processEnvironments: true,
+        tags: "ams",
+      },
+      options: {
+        processHtmlClass: "arithmatex",
+      },
+      svg: { fontCache: "global" },
+    };
+  </script>
+  <script
+    id="MathJax-script"
+    async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+{%- endif -%}

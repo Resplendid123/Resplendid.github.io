@@ -1445,6 +1445,12 @@ h1.dynamic-title {
   line-height: 1.35;
 }
 
+.post-content mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .post-content h2 {
   margin: 2.5rem 0 1rem;
   font-size: 1.55rem;
@@ -1597,6 +1603,13 @@ h1.dynamic-title {
 .note-chapter-title {
   color: var(--heading-color);
   font-weight: 700;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Chapter indexes do not display a number beside their article titles. */
+.note-chapter-list li > .note-chapter-title:only-child {
+  grid-column: 1 / -1;
 }
 
 .content a.note-chapter-title,

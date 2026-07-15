@@ -50,17 +50,40 @@ layout: default
   </div>
 </div>
 
+{% assign chapter_tag = page.tags | first %}
+{% assign chapter_previous = nil %}
+{% assign chapter_next = nil %}
+{% assign chapter_post_before_current = nil %}
+{% assign chapter_current_found = false %}
+
+{% if page.categories contains 'awesome-notes' and chapter_tag %}
+  {% for post in site.posts %}
+    {% if post.categories contains 'awesome-notes' and post.tags contains chapter_tag %}
+      {% if post.url == page.url %}
+        {% assign chapter_next = chapter_post_before_current %}
+        {% assign chapter_current_found = true %}
+      {% elsif chapter_current_found and chapter_previous == nil %}
+        {% assign chapter_previous = post %}
+      {% endif %}
+      {% assign chapter_post_before_current = post %}
+    {% endif %}
+  {% endfor %}
+{% else %}
+  {% assign chapter_previous = page.previous %}
+  {% assign chapter_next = page.next %}
+{% endif %}
+
 <nav class="post-navigation" aria-label="Post navigation">
-  {% if page.previous %}
-    <a class="btn btn-outline-primary" href="{{ page.previous.url | relative_url }}" aria-label="Older">
-      <p>{{ page.previous.title }}</p>
+  {% if chapter_previous %}
+    <a class="btn btn-outline-primary" href="{{ chapter_previous.url | relative_url }}" aria-label="Older">
+      <p>{{ chapter_previous.title }}</p>
     </a>
   {% else %}
     <span class="btn btn-outline-primary disabled" aria-label="Older"></span>
   {% endif %}
-  {% if page.next %}
-    <a class="btn btn-outline-primary" href="{{ page.next.url | relative_url }}" aria-label="Newer">
-      <p>{{ page.next.title }}</p>
+  {% if chapter_next %}
+    <a class="btn btn-outline-primary" href="{{ chapter_next.url | relative_url }}" aria-label="Newer">
+      <p>{{ chapter_next.title }}</p>
     </a>
   {% else %}
     <span class="btn btn-outline-primary disabled" aria-label="Newer"></span>

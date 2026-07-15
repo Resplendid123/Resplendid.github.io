@@ -59,7 +59,7 @@ toc:
 
 **空间复杂度：**
 
-O(1)
+$O(1)$
 
 **时间复杂度：**
 
@@ -87,29 +87,20 @@ O(1)
 
 **代码：**
 
-`void InsertSort(ElemType A[],int n){`
-
-`int i,j;`
-
-`for(i=``2``;i<=n;i++){`
-
-`if(A[i]<A[i-1]){`
-
-`A[0]=A[i];`
-
-`for(j=i-1;A[0]<A[j];--j){`
-
-`A[j+1]=A[j];`
-
-`}`
-
-`A[j+1]=A[0];`
-
-`}`
-
-`}`
-
-`}`
+```c
+void InsertSort(ElemType A[],int n){
+    int i,j;
+    for(i=2;i<=n;i++){
+        if(A[i]<A[i-1]){
+            A[0]=A[i];
+            for(j=i-1;A[0]<A[j];--j){
+                A[j+1]=A[j];
+            }
+            A[j+1]=A[0];
+        }
+    }
+}
+```
 
 ### 折半插入排序：
 
@@ -121,7 +112,7 @@ O(1)
 
 **空间复杂度：**
 
-O(1)
+$O(1)$
 
 **时间复杂度：**
 
@@ -147,39 +138,25 @@ O(1)
 
 **代码：**
 
-`void Binary_InsertSort(ElemType A[],int n){`
-
-`int i,j,low,high,mid;`
-
-`for(i=2;i<=n;i++){`
-
-`A[0]=A[i];`
-
-`low=1;high=i-1;`
-
-`while(low<=high){`
-
-`mid=(low+high)/2;`
-
-`if(A[mid]>A[0])`
-
-`high=mid-1;`
-
-`else`
-
-`low=mid+1;`
-
-`}`
-
-`for(j=i-1;j>=high+1;--j) //``后移元素留出空位`
-
-`A[j+1]=A[j];`
-
-`A[high+1]=A[0];`
-
-`}`
-
-`}`
+```c
+void Binary_InsertSort(ElemType A[],int n){
+    int i,j,low,high,mid;
+    for(i=2;i<=n;i++){
+        A[0]=A[i];
+        low=1;high=i-1;
+        while(low<=high){
+            mid=(low+high)/2;
+            if(A[mid]>A[0])
+                high=mid-1;
+            else
+                low=mid+1;
+        }
+        for(j=i-1;j>=high+1;--j) //后移元素留出空位
+            A[j+1]=A[j];
+        A[high+1]=A[0];
+    }
+}
+```
 
 ### 希尔排序（缩小增量排序）：
 
@@ -191,7 +168,7 @@ O(1)
 
 **空间复杂度：**
 
-O(1)
+$O(1)$
 
 **时间复杂度：**
 
@@ -215,33 +192,22 @@ O(1)
 
 **代码：**
 
-`void ShellSort(ElemType A[],int n){`
-
-`int dk,i,j;`
-
-`for(dk=n/2;dk>=1;dk=dk/2){`
-
-`for(i=dk+1;i<=n;++i){`
-
-`if(A[i]<A[i-dk]){`
-
-`A[0]=A[i];`
-
-`for(j=i-dk;j>0&&A[0]<A[j];j-=dk){`
-
-`A[j+dk]=A[j];`
-
-`}`
-
-`A[j+dk]=A[0];`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
+```c
+void ShellSort(ElemType A[],int n){
+    int dk,i,j;
+    for(dk=n/2;dk>=1;dk=dk/2){
+        for(i=dk+1;i<=n;++i){
+            if(A[i]<A[i-dk]){
+                A[0]=A[i];
+                for(j=i-dk;j>0&&A[0]<A[j];j-=dk){
+                    A[j+dk]=A[j];
+                }
+                A[j+dk]=A[0];
+            }
+        }
+    }
+}
+```
 
 ## 交换排序：
 {: #section-3 }
@@ -254,7 +220,7 @@ O(1)
 
 **空间复杂度：**
 
-O(1)
+$O(1)$
 
 **时间复杂度：**
 
@@ -282,29 +248,20 @@ O(1)
 
 **代码：**
 
-`void BubbleSort(ElemType A[],int n){`
-
-`for(int i=0;i<n-1;i++){`
-
-`bool flag=false;`
-
-`for(int j=n-1;j>i;j--){`
-
-`if(A[j-1]>A[j]){`
-
-`swap(A[j-1],A[j]);`
-
-`flag=true;`
-
-`}`
-
-`}`
-
-`if(flag==false) return;`
-
-`}`
-
-`}`
+```c
+void BubbleSort(ElemType A[],int n){
+    for(int i=0;i<n-1;i++){
+        bool flag=false;
+        for(int j=n-1;j>i;j--){
+            if(A[j-1]>A[j]){
+                swap(A[j-1],A[j]);
+                flag=true;
+            }
+        }
+        if(flag==false) return;
+    }
+}
+```
 
 ### 快速排序：
 
@@ -352,41 +309,27 @@ O(1)
 
 **代码：**
 
-`void QuickSort(ElemType A[],int low,int high){`
+```c
+void QuickSort(ElemType A[],int low,int high){
+    if(low<high){
+        int pivot=Partition(A,low,high);
+        QuickSort(A,low,pivot-1);
+        QuickSort(A,pivot+1,high);
+    }
+}
 
-`if(low<high){`
-
-`int pivot=Partition(A,low,high);`
-
-`QuickSort(A,low,pivot-1);`
-
-`QuickSort(A,pivot+1,high);`
-
-`}`
-
-`}`
-
-`int Partition(ElemType A[],int low,int high){`
-
-`ElemType pivot=A[low];``     ``//``第一个元素为枢纽`
-
-`while(low<high){`
-
-`while(low<high&&A[high]>=pivot) --high;`
-
-`A[low]=A[high];`
-
-`while(low<high&&A[low]<=pivot) ++low;`
-
-`A[high]=A[low];`
-
-`}`
-
-`A[low]=pivot;`
-
-`return low;`
-
-`}`
+int Partition(ElemType A[],int low,int high){
+    ElemType pivot=A[low]; //第一个元素为枢纽
+    while(low<high){
+        while(low<high&&A[high]>=pivot) --high;
+        A[low]=A[high];
+        while(low<high&&A[low]<=pivot) ++low;
+        A[high]=A[low];
+    }
+    A[low]=pivot;
+    return low;
+}
+```
 
 ## 选择排序：
 {: #section-4 }
@@ -399,7 +342,7 @@ O(1)
 
 **空间复杂度：**
 
-O(1)
+$O(1)$
 
 **时间复杂度：**
 
@@ -425,27 +368,19 @@ O(1)
 
 **代码：**
 
-`void SelectSort(ElemType A[],int n){`
-
-`for(int i=0;i<n-1;i++){`
-
-`int min=i;`
-
-`for(int j=i+1;j<n;j++){`
-
-`if(A[j]<A[min]){`
-
-`min=j;`
-
-`}`
-
-`}`
-
-`if(min!=i) swap(A[i],A[min]);``    ``//``每一轮与记录的最小元素位置交换`
-
-`}`
-
-`}`
+```c
+void SelectSort(ElemType A[],int n){
+    for(int i=0;i<n-1;i++){
+        int min=i;
+        for(int j=i+1;j<n;j++){
+            if(A[j]<A[min]){
+                min=j;
+            }
+        }
+        if(min!=i) swap(A[i],A[min]); //每一轮与记录的最小元素位置交换
+    }
+}
+```
 
 ### 堆排序：
 
@@ -459,7 +394,7 @@ O(1)
 
 **空间复杂度：**
 
-O(1)
+$O(1)$
 
 **时间复杂度：**
 
@@ -485,53 +420,35 @@ O(1)
 
 **代码：**
 
-`void BuildMaxHeap(ElemType A[],int len){`
+```c
+void BuildMaxHeap(ElemType A[],int len){
+    for(int i=len/2;i>0;i--)
+        Headjust(A,i,len);
+}
 
-`for(int i=len/2;i>0;i--)`
+void HeadAdjust(ElemType A[],int k,int len){
+    A[0]=A[k]; //暂存子树根结点
+    for(int i=2*k;i<=len;i*=2){ //向下筛选
+        if(i<len&&A[i]<A[i+1]) i++; //左孩子<右孩子
+        if(A[0]>=A[i]) break;
+        else{
+            A[k]=A[i]; //将孩子上移置根的位置
+            k=i; //记录被移动的孩子位置
+        }
+    }
+    A[k]=A[0]; //一步将根节点换到最终位置
+}
 
-`Headjust(A,i,len);`
+A[0]是暂存结点，A[1]是堆顶，每次把堆顶换到A[i]，调整A[1]到A[i-1]这个堆，i--，相当于把大根堆顶先输出在后面的位置，最后是升序序列。
 
-`}`
-
-`void HeadAdjust(ElemType A[],int k,int len){`
-
-`A[0]=A[k];``     ``//``暂存子树根结点`
-
-`for(int i=2*k;i<=len;i*=2){``     ``//``向下筛选`
-
-`if(i<len&&A[i]<A[i+1]) i++; //``左孩子``<``右孩子`
-
-`if(A[0]>=A[i]) break;`
-
-`else{`
-
-`A[k]=A[i];``     ``//``将孩子上移置根的位置`
-
-`k=i;``     ``//``记录被移动的孩子位置`
-
-`}`
-
-`}`
-
-`A[k]=A[0];``     ``//``一步将根节点换到最终位置`
-
-`}`
-
-A\[0\]是暂存结点，A\[1\]是堆顶，每次把堆顶换到A\[i\]，调整A\[1\]到A\[i-1\]这个堆，i--，相当于把大根堆顶先输出在后面的位置，最后是升序序列。
-
-`void HeapSort(ElemType A[],int len){`
-
-`BuildMaxHeap(A,len);`
-
-`for(int i=len;i>1;i--){`
-
-`Swap(A[i],A[1]);`
-
-`HeadAdjust(A,1,i-1);`
-
-`}`
-
-`}`
+void HeapSort(ElemType A[],int len){
+    BuildMaxHeap(A,len);
+    for(int i=len;i>1;i--){
+        Swap(A[i],A[1]);
+        HeadAdjust(A,1,i-1);
+    }
+}
+```
 
 ## 归并排序：
 {: #section-5 }
@@ -566,49 +483,32 @@ A\[0\]是暂存结点，A\[1\]是堆顶，每次把堆顶换到A\[i\]，调整A\
 
 **代码：**
 
-`ElemType *B=(ElemType *) malloc ((n+1)*sizeof(ElemType));`
+```c
+ElemType *B=(ElemType *) malloc ((n+1)*sizeof(ElemType));
 
-`void Merge(ElemType A[],int low,int mid,int high){`
+void Merge(ElemType A[],int low,int mid,int high){
+    int i,j,k;
+    for(k=low;k<=high;k++)
+        B[k]=A[k];
+    for(i=low,j=mid+1;k=i;i<=mid&&j<=high;k++){
+        if(B[i]<=B[j])
+            A[k]=B[i++];
+        else
+            A[k]=B[j++];
+    }
+    while(i<=mid) A[k++]=B[i++]; //这两个循环只有一个循环起作用
+    while(j<=high) A[k++]=B[j++];
+}
 
-`int i,j,k;`
-
-`for(k=low;k<=high;k++)`
-
-`B[k]=A[k];`
-
-`for(i=low,j=mid+1;k=i;i<=mid&&j<=high;k++){`
-
-`if(B[i]<=B[j])`
-
-`A[k]=B[i++];`
-
-`else`
-
-`A[k]=B[j++];`
-
-`}`
-
-`while(i<=mid) A[k++]=B[i++];``    ``//``这两个循环只有一个循环起作用`
-
-`while(j<=high) A[k++]=B[j++];`
-
-`}`
-
-`void MergeSort(ElemType A[],int low,int high){`
-
-`if(low<high){`
-
-`int mid=(low+high)/2;`
-
-`MergeSort(A,low,mid);`
-
-`MergeSort(A,mid+1,high);`
-
-`Merge(A,low,mid,high);`
-
-`}`
-
-`}`
+void MergeSort(ElemType A[],int low,int high){
+    if(low<high){
+        int mid=(low+high)/2;
+        MergeSort(A,low,mid);
+        MergeSort(A,mid+1,high);
+        Merge(A,low,mid,high);
+    }
+}
+```
 
 ## 基数排序：
 {: #section-6 }
@@ -692,31 +592,21 @@ r进制数需要分配r个队列，r个队头指针和队尾指针，空间复�
 
 适用于元素是整数且范围在0~k-1的顺序表。
 
-`void CountSort(ElemType A[],ElemType B[],int n,int k){`
-
-`int i,C[k];`
-
-`for(i=0;i<k;i++)`
-
-`C[i]=0;`
-
-`for(i=0;i<n;i++)`
-
-`C[A[i]]++;`
-
-`for(i=1;i<k;i++)`
-
-`C[i]=C[i]+C[i-1];``    ``//C[]``保存比它元素小的数量，即递增序列的第几位`
-
-`for(i=n-1;i>=0;i--){`
-
-`B[C[A[i]-1]=A[i];``     `
-
-`C[A[i]]=C[A[i]]-1;`
-
-`}`
-
-`}`
+```c
+void CountSort(ElemType A[],ElemType B[],int n,int k){
+    int i,C[k];
+    for(i=0;i<k;i++)
+        C[i]=0;
+    for(i=0;i<n;i++)
+        C[A[i]]++;
+    for(i=1;i<k;i++)
+        C[i]=C[i]+C[i-1]; //C[]保存比它元素小的数量，即递增序列的第几位
+    for(i=n-1;i>=0;i--){
+        B[C[A[i]-1]=A[i];
+        C[A[i]]=C[A[i]]-1;
+    }
+}
+```
 
 ## 内部排序比较：
 {: #section-8 }
@@ -853,647 +743,391 @@ k路平衡归并要求每趟归并后的段数是/k。
 
 ### 求双亲：
 
-`TreeNode *getParent(TreeNode *root, TreeNode *p)`
-
-`{`
-
-`if(root == NULL||root == p) return null;`
-
-`if(root->left==p||root->right==p) return root;`
-
-`TreeNode *left=getParent(root->left, p);`
-
-`TreeNode *right=getParent(root->right, p);`
-
-`if(left!= NULL || right!= NULL) return left ? left : right;`
-
-`}`
-
-` `
+```c
+TreeNode *getParent(TreeNode *root, TreeNode *p)
+{
+    if(root == NULL||root == p) return null;
+    if(root->left==p||root->right==p) return root;
+    TreeNode *left=getParent(root->left, p);
+    TreeNode *right=getParent(root->right, p);
+    if(left!= NULL || right!= NULL) return left ? left : right;
+}
+```
 
 ### 求最近公共祖先
 
 **二叉树：**
 
-`TreeNode *CommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)`
-
-`{`
-
-`if(root == NULL||root == p ||root == q) return root;`
-
-`TreeNode *left=CommonAncestor(root->left, p, q);`
-
-`TreeNode *right=CommonAncestor(root->right, p, q);`
-
-`if(left!= NULL && right!= NULL) return root;`
-
-`return left ? left : right;`
-
-`}`
+```c
+TreeNode *CommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
+{
+    if(root == NULL||root == p ||root == q) return root;
+    TreeNode *left=CommonAncestor(root->left, p, q);
+    TreeNode *right=CommonAncestor(root->right, p, q);
+    if(left!= NULL && right!= NULL) return root;
+    return left ? left : right;
+}
+```
 
 **二叉搜索树：**
 
-`TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) `
-
-`{`
-
-`TreeNode* ancestor = root;`
-
-`while (true) `
-
-`{`
-
-`if(p->val<ancestor->val && q->val<ancestor->val) ancestor=ancestor->left;`
-
-`else if(p->val>ancestor->val && q->val>ancestor->val) ancestor=ancestor->right;`
-
-`else``  ``break;`` //``分叉点就是祖先`
-
-`}`
-
-`return ancestor;`
-
-`}`
-
-` `
+```c
+TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q)
+{
+    TreeNode* ancestor = root;
+    while (true)
+    {
+        if(p->val<ancestor->val && q->val<ancestor->val) ancestor=ancestor->left;
+        else if(p->val>ancestor->val && q->val>ancestor->val) ancestor=ancestor->right;
+        else  break; //分叉点就是祖先
+    }
+    return ancestor;
+}
+```
 
 ### 二叉树逆置层序遍历：
 
-`void InvertLevelOrder(Btree T)`
-
-`{`
-
-`InitStack(S);`
-
-`InitQueue(Q);`
-
-`Btree *p;`
-
-`while(T!=NULL){`
-
-`EnQueue(Q,T);`
-
-`while(!isEmpty(Q)){`
-
-`Dequeue(Q,p);`
-
-`push(S,p);`
-
-`if(p->lchild!=NULL) Enqueue(Q,p->lchild);`
-
-`else if(p->rchild!=NULL) Enqueue(Q,p->rchild);`
-
-`}`
-
-`while(isEmpty(S)){`
-
-`pop(S,p);`
-
-`printf(%c,p->data);`
-
-`}`
-
-`}`
-
-`}`
-
-` `
+```c
+void InvertLevelOrder(Btree T)
+{
+    InitStack(S);
+    InitQueue(Q);
+    Btree *p;
+    while(T!=NULL){
+        EnQueue(Q,T);
+        while(!isEmpty(Q)){
+            Dequeue(Q,p);
+            push(S,p);
+            if(p->lchild!=NULL) Enqueue(Q,p->lchild);
+            else if(p->rchild!=NULL) Enqueue(Q,p->rchild);
+        }
+        while(isEmpty(S)){
+            pop(S,p);
+            printf(%c,p->data);
+        }
+    }
+}
+```
 
 ### 二叉树右视图层序遍历：
 
-`int *rightSideView(Treenode *root,int n)`
+```c
+int *rightSideView(Treenode *root,int n)
+{
+    Treenode queue[n];int front=-1,rear=-1;
+    int last=0,index=0;
+    Treenode *p;
+    queue[++rear]=p;
+    int[] *ans=(int *)malloc(sizeof(int)*n)
+    while(front<rear){
+        p=Queue[++front]; //出队时front队首指针指向出队的元素
+        if(p->lchild!=NULL) queue[++rear]=p->lchild;
+        else if(p->rchild!=NULL) queue[++rear]=p->rchild;
+        else if(front==last){ //出队出到上一层最右边结点时，更新这一层的最右指针
+            ans[index++]=p->val;
+            last=rear;
 
-`{`
+    }
+}
 
-`Treenode queue[n];int front=-1,rear=-1;`
-
-`int last=0,index=0;`
-
-`Treenode *p;`
-
-`queue[++rear]=p;`
-
-`int[] *ans=(int *)malloc(sizeof(int)*n)`
-
-`while(front<rear){`
-
-`p=Queue[++front];``  ``//``出队时``front``队首指针指向出队的元素`
-
-`if(p->lchild!=NULL) queue[++rear]=p->lchild;`
-
-`else if(p->rchild!=NULL) queue[++rear]=p->rchild;`
-
-`else if(front==last){``  ``//``出队出到上一层最右边结点时，更新这一层的最右指针。`
-
-`ans[index++]=p->val;`
-
-`last=rear;`
-
-`}`
-
-`}`
-
-`return ans;`
-
-`}`
-
-` `
+return ans;
+}
+```
 
 ### 二叉树WPL
 
-`int WPL(BiTree root){`
-`     ``return preOrder(root,0);`
+```c
+int WPL(BiTree root){
+    return preOrder(root,0);
+}
 
-`}`
-
-`int wpl_preOrder(BiTree root,int deep){`
-
-`int lwpl,rwpl;`
-
-`if(root->lchild==NULL && root->rchild==NULL) return deep*root->weight;`
-
-`if(root->lchild!=NULL) lwpl=wpl_preOrder(root->lchild,deep+1);`
-
-`if(root->lchild!=NULL) lwpl=wpl_preOrder(root->lchild,deep+1);`
-
-`return lwpl+rwpl;`
-
-`}`
-
-` `
+int wpl_preOrder(BiTree root,int deep){
+    int lwpl,rwpl;
+    if(root->lchild==NULL && root->rchild==NULL) return deep*root->weight;
+    if(root->lchild!=NULL) lwpl=wpl_preOrder(root->lchild,deep+1);
+    if(root->lchild!=NULL) lwpl=wpl_preOrder(root->lchild,deep+1);
+    return lwpl+rwpl;
+}
+```
 
 ### 二叉树转中缀表达式加括号：
 
-`void BTreetoExpression``（``BiTree *root){`
+```c
+void BTreetoExpression（BiTree *root){
+    Exp_inOrder(BiTree *root,1);
+}
 
-`Exp_inOrder(BiTree *root,1);`
-
-`}`
-
-`void Exp_inOrder(BiTree *root,int depth){`
-
-`if (root==null) return;`
-
-`else if(root->lchild==NULL&&root->rchild==NULL) printf("%s",root->data);`
-
-`else{`
-
-`if(depth>1) printf("(");`
-
-`Exp_inOrder(root->lchild,depth+1);`
-
-`printf("%s",root->data);`
-
-`Exp_inOrder(root->rchild,depth+1);`
-
-`if(depth>1) printf(")");`
-
-`}`
-
-`}`
+void Exp_inOrder(BiTree *root,int depth){
+    if (root==null) return;
+    else if(root->lchild==NULL&&root->rchild==NULL) printf("%s",root->data);
+    else{
+        if(depth>1) printf("(");
+        Exp_inOrder(root->lchild,depth+1);
+        printf("%s",root->data);
+        Exp_inOrder(root->rchild,depth+1);
+        if(depth>1) printf(")");
+    }
+}
+```
 
 ### 顺序存储二叉树中序遍历：
 
-`bool isBST(SqBiTree bt,int k,int &minval){`
-
-`if(bt.SqBiTnode[k]!=-1&&k<bt.ElemNum){`
-
-`if((isBST(bt,2*k+1,minval)==false) return false;`
-
-`if(bt.SqBiTnode[k]<=minval) return false;`
-
-`minval=bt.SqBiTnode[k];`
-
-`if((isBST(bt,2*k+2,minval)==false) return false;`
-
-`}`
-
-`return true;`
-
-`}`
+```c
+bool isBST(SqBiTree bt,int k,int &minval){
+    if(bt.SqBiTnode[k]!=-1&&k<bt.ElemNum){
+        if((isBST(bt,2*k+1,minval)==false) return false;
+        if(bt.SqBiTnode[k]<=minval) return false;
+        minval=bt.SqBiTnode[k];
+        if((isBST(bt,2*k+2,minval)==false) return false;
+    }
+    return true;
+}
+```
 
 ### 分离链表
 
-`LinkList Discretion(LinkList &A)`
-
-`{`
-
-`LinkList headB=(LinkList)malloc(sizeof(Lnode));`
-
-`headB->next=null;`
-
-`Lnode *p=A->next;`
-
-`Lnode *q,*tailA;`
-
-`while(p!=NULL){`
-
-`tailA->next=p;`
-
-`tailA=p;`
-
-`p=p->next;`
-
-`if(p!=NULL){`
-
-`q=p->next;`
-
-`p->next=headB->next;`
-
-`headB->next=p;`
-
-`p=q;`
-
-`}`
-
-`}`
-
-`tailA->next=NULL;`
-
-`return tailB;`
-
-`}`
-
-` `
+```c
+LinkList Discretion(LinkList &A)
+{
+    LinkList headB=(LinkList)malloc(sizeof(Lnode));
+    headB->next=null;
+    Lnode *p=A->next;
+    Lnode *q,*tailA;
+    while(p!=NULL){
+        tailA->next=p;
+        tailA=p;
+        p=p->next;
+        if(p!=NULL){
+            q=p->next;
+            p->next=headB->next;
+            headB->next=p;
+            p=q;
+        }
+    }
+    tailA->next=NULL;
+    return tailB;
+}
+```
 
 ### 循环移动/快慢指针：
 
-`ListNode * rotateRight(ListNode *head,int k){``  ``//``不带头结点`
-
-`if(head==null || k==0) return head;`
-
-`int length=0;`
-
-`ListNode *slow=head, *fast=head;`
-
-`ListNode *pre=null;``  ``//``用来最后让``slow``前面的结点作为链尾指空。`
-
-`while(slow!=null){``  ``//``统计链表长度`
-
-`length++;`
-
-`slow=slow->next;`
-
-`}`
-
-`if(k>=length) k=k % length;`
-
-`if(k==0) return head;`
-
-`slow=head;`
-
-`k--;`
-
-`while(k>0){``  ``//``快指针先走``k-1``步。`
-
-`fast=fast->next;`
-
-`k--;`
-
-`}`
-
-`while(fast!=null && fast->next!=null){`
-
-`fast=fast->next;``   ``//``fast``一共走了``length-k+k-1=length-1``步，即走到了最后一个结点。`
-
-`pre=slow;`
-
-`slow=slow->next;``  ``//slow``只需走``length-k``步，即倒数第``k``个结点。`
-
-`}`
-
-`fast->next=head;``  ``//``最后将首部链接到尾部之后。`
-
-`if(pre->next!=null) pre->next=null;`
-
-`return slow;`
-
-`}`
-
-` `
+```c
+ListNode * rotateRight(ListNode *head,int k){ //不带头结点
+    if(head==null || k==0) return head;
+    int length=0;
+    ListNode *slow=head, *fast=head;
+    ListNode *pre=null; //用来最后让slow前面的结点作为链尾指空
+    while(slow!=null){ //统计链表长度
+        length++;
+        slow=slow->next;
+    }
+    if(k>=length) k=k % length;
+    if(k==0) return head;
+    slow=head;
+    k--;
+    while(k>0){ //快指针先走k-1步
+        fast=fast->next;
+        k--;
+    }
+    while(fast!=null && fast->next!=null){
+        fast=fast->next; //fast一共走了length-k+k-1=length-1步，即走到了最后一个结点
+        pre=slow;
+        slow=slow->next; //slow只需走length-k步，即倒数第k个结点
+    }
+    fast->next=head; //最后将首部链接到尾部之后
+    if(pre->next!=null) pre->next=null;
+    return slow;
+}
+```
 
 ### 链表整数求和：
 
-`ListNode *sum(ListNode* L1,ListNode *L2){`
-
-`int s1[100],s2[100];`
-
-`int top1=-1;top2=-1;`
-
-`while(L1){`
-
-`s1[++top1]=L1.val;`
-
-`L1=L1->next;`
-
-`}`
-
-`while(L2){`
-
-`s2[++top2]=L2.val;`
-
-`L2=L2->next;`
-
-`}`
-
-`ListNode *res=NULL;`
-
-`int carry=0;`
-
-`while(top1>-1 || top2>-1 || carry!=0){`
-
-`int a=top1>-1?s1[top--]:0;`
-
-`int b=top2>-1?s2[top--]:0;`
-
-`int sum=a+b+carry;`
-
-`carry=sum/10;`
-
-`sum=sum%10;`
-
-`ListNode* node=(ListNode *)malloc(sizeof(ListNode));`
-
-`node->val=sum;`
-
-`node->next=res;``  ``//``头插法`
-
-`res=node;`
-
-`}`
-
-`return res;`
-
-`}`
-
-` `
+```c
+ListNode *sum(ListNode* L1,ListNode *L2){
+    int s1[100],s2[100];
+    int top1=-1;top2=-1;
+    while(L1){
+        s1[++top1]=L1.val;
+        L1=L1->next;
+    }
+    while(L2){
+        s2[++top2]=L2.val;
+        L2=L2->next;
+    }
+    ListNode *res=NULL;
+    int carry=0;
+    while(top1>-1 || top2>-1 || carry!=0){
+        int a=top1>-1?s1[top--]:0;
+        int b=top2>-1?s2[top--]:0;
+        int sum=a+b+carry;
+        carry=sum/10;
+        sum=sum%10;
+        ListNode* node=(ListNode *)malloc(sizeof(ListNode));
+        node->val=sum;
+        node->next=res; //头插法
+        res=node;
+    }
+    return res;
+}
+```
 
 ### 交替重排链表：
 
-`void Remake(Node *h){`
-
-`Node *p,*q,*r,*s;`
-
-`p=q=h;`
-
-`while(q->next!=NULL){`
-
-`p=p->next;`
-
-`q=q->next;`
-
-`if(q->next!=NULL) q=q->next;`
-
-`}`
-
-`q = p->next;`
-
-`p->next=NULL;`
-
-`while(q!=NULL){`
-
-`r=q->next;`
-
-`q->next=p->next;`
-
-`p->next=q;`
-
-`q=r;`
-
-`}`
-
-`s=h->next;`
-
-`q=p->next;`
-
-`while(q!=NULL){`
-
-`r=q->next;`
-
-`q->next=s->next;`
-
-`s->next=q;`
-
-`s=q->next;`
-
-`q=r;`
-
-`}`
-
-`}`
-
-` `
+```c
+void Remake(Node *h){
+    Node *p,*q,*r,*s;
+    p=q=h;
+    while(q->next!=NULL){
+        p=p->next;
+        q=q->next;
+        if(q->next!=NULL) q=q->next;
+    }
+    q = p->next;
+    p->next=NULL;
+    while(q!=NULL){
+        r=q->next;
+        q->next=p->next;
+        p->next=q;
+        q=r;
+    }
+    s=h->next;
+    q=p->next;
+    while(q!=NULL){
+        r=q->next;
+        q->next=s->next;
+        s->next=q;
+        s=q->next;
+        q=r;
+    }
+}
+```
 
 ### 给定关键字排序：
 
-`void QuickPass(int A[],int n,int k)`
-
-`{`
-
-`int left=0,right=n-1;`
-
-`int x=A[k];`
-
-`while(left<right){`
-
-`while(left<right&&x<A[right]) right--;`
-
-`A[left]=A[right];`
-
-`while(left<right&&x>A[left]) left++;`
-
-`A[right]=A[left];`
-
-`}`
-
-`A[left]=x;`
-
-`}`
-
-` `
+```c
+void QuickPass(int A[],int n,int k)
+{
+    int left=0,right=n-1;
+    int x=A[k];
+    while(left<right){
+        while(left<right&&x<A[right]) right--;
+        A[left]=A[right];
+        while(left<right&&x>A[left]) left++;
+        A[right]=A[left];
+    }
+    A[left]=x;
+}
+```
 
 ### 两个有序数组的中位数：
 
-`int getCenter(int a[],int b[],int n){`
-
-`int low1=low2=0;high1=high2=n-1;`
-
-`while(low1!=high1 && low2!=high2){`
-
-`mid1=(low1+high1)/2``；`
-
-`mid2=(low2+high2)/2;`
-
-`     ``if(a[mid1]=b[mid2]) return a[mid1];`
-
-`     ``else if(a[mid1]<b[mid2]){`
-
-`low1=mid1;`
-
-`high2=mid2;`
-
-`}`
-
-`Else{`
-
-`high1=mid1;`
-
-`low2=mid2;`
-
-`}`
-
-`}`
-
-`return a[mid1]<b[mid2]?a[mid1]:b[mid2];`
-
-`}``     `
+```c
+int getCenter(int a[],int b[],int n){
+    int low1=low2=0;high1=high2=n-1;
+    while(low1!=high1 && low2!=high2){
+        mid1=(low1+high1)/2;
+        mid2=(low2+high2)/2;
+        if(a[mid1]=b[mid2]) return a[mid1];
+        else if(a[mid1]<b[mid2]){
+            low1=mid1;
+            high2=mid2;
+        }
+        Else{
+            high1=mid1;
+            low2=mid2;
+        }
+    }
+    return a[mid1]<b[mid2]?a[mid1]:b[mid2];
+}
+```
 
 ### 三元组最短距离：
 
-`bool isMin(int a,int b,int c){`
+```c
+bool isMin(int a,int b,int c){
+    if(a<=b&&a<=c) return true;
+    return false;
+}
 
-`if(a<=b&&a<=c) return true;`
-
-`return false;`
-
-`}`
-
-`int findMinDistofTriple(int A[],int n,int B[],int m,int C[],int p){`
-
-`int i=j=k=0;`
-
-`int min=INT_MAX;`
-
-`int tmpDist;`
-
-`while(i<n&&j<m&&k<p&&min>0){`
-
-`tmpDist=abs(A[i]-B[j])+abs(B[j]-C[k])+abs(C[k]-A[i]);`
-
-`if(tmpDist<min) min= tmpDist;`
-
-`if(isMin(A[i],B[j],C[k])) i++;`
-
-`else if(isMinB[j],A[i],C[k])) j++;`
-
-`else k++;`
-
-`}`
-
-`return min;`
-
-`}`
+int findMinDistofTriple(int A[],int n,int B[],int m,int C[],int p){
+    int i=j=k=0;
+    int min=INT_MAX;
+    int tmpDist;
+    while(i<n&&j<m&&k<p&&min>0){
+        tmpDist=abs(A[i]-B[j])+abs(B[j]-C[k])+abs(C[k]-A[i]);
+        if(tmpDist<min) min= tmpDist;
+        if(isMin(A[i],B[j],C[k])) i++;
+        else if(isMinB[j],A[i],C[k])) j++;
+        else k++;
+    }
+    return min;
+}
+```
 
 ### 判断有向图是否存在顶点到其他顶点都有路径：
 
-`bool visited[MAX_VERTEX_NUM];`
+```c
+bool visited[MAX_VERTEX_NUM];
+bool OneToAll(ALGragh G){
+    for(int i=0;i<G.vexnum;i++){
+        for(int j=0;j<G.vexnum;j++){
+            visited[j]=0;
+        }
+        int n=0;
+        DFS(G,i,visited,n);
+        if(n==G.vexnum)
+            return true;
+    }
+    return false;
+}
+```
 
-`bool OneToAll(ALGragh G){`
-
-`for(int i=0;i<G.vexnum;i++){`
-
-`for(int ``j``=0;j<G.vexnum;j++){`
-
-`visited[j]=0;`
-
-`}`
-
-`int n=0;`
-
-`DFS(G,i,visited,n);`
-
-`if(n==G.vexnum)`
-
-`return true;`
-
-`}`
-
-`return false;`
-
-`}`
-
-` `
-
-`void DFS(ALGragh G``，``int i,int visited[],int &n){`
-
-`visited[i]=1;`
-
-`n++;`
-
-`ArcNode *p;`
-
-`for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){`
-
-`j=p->adjvex;`
-
-`if(visited[j]==0){`
-
-`DFS(G,j,visited,n);`
-
-`}`
-
-`}`
-
-`}`
-
-` `
+```c
+void DFS(ALGragh G, int i,int visited[],int &n){
+    visited[i]=1;
+    n++;
+    ArcNode *p;
+    for(p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){
+        j=p->adjvex;
+        if(visited[j]==0){
+            DFS(G,j,visited,n);
+        }
+    }
+}
+```
 
 ### 二部图/染色问题：
 
-`int color[MAX_VERTEX_NUM];`
+```c
+int color[MAX_VERTEX_NUM];
+bool CanBePartition(ALGragh G){
+    for(int i=0;i<G.vexnum;++i){ //0表示未染色
+        color[i]=0;
+    }
 
-`bool CanBePartition(ALGragh G){`
+    for(int i=0;i<G.vexnum;i++){
+        if(color[i]==0){
+            if(DFS(G,i,1)==0)
+                return false;
+        }
+    }
+    return true;
+}
 
-`for(int i=0;i<G.vexnum;++i){ //0``表示未染色`
-
-`color[i]=0;`
-
-`}`
-
-`for(int i=0;i<G.vexnum;i++){`
-
-`if(color[i]==0){`
-
-`if(DFS(G,i,1)==0)`
-
-`return false;`
-
-`}`
-
-`}`
-
-`return true;`
-
-`}`
-
-` `
-
-`bool DFS(ALGragh G``，``int i,int targetColor){`
-
-`color[i]=targetColor;`
-
-`for(ArcNode *p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){`
-
-`int j=p->adjvex;`
-
-`if(color[j]==0){`
-
-`if(DFS(G,j,-targetColor)==0)//+-1``交替染色`
-
-`return false;`
-
-`}`
-
-`else if(color[j]=targetColor){`
-
-`return false;`
-
-`}`
-
-`}`
-
-`return true;`
-
-`}`
+bool DFS(ALGragh G, int i,int targetColor){
+    color[i]=targetColor;
+    for(ArcNode *p=G.adjlist[i].firstarc;p!=NULL;p=p->nextarc){
+        int j=p->adjvex;
+        if(color[j]==0){
+            if(DFS(G,j,-targetColor)==0)//+-1交替染色
+                return false;
+        }
+        else if(color[j]=targetColor){
+            return false;
+        }
+    }
+    return true;
+}
+```
 
 已使用 OneNote 创建。

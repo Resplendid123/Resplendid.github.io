@@ -39,13 +39,12 @@ n个不同元素进栈，出栈元素不同排序个数为（n个元素能构成
 
 **代码：**
 
-`typedef struct SqStack{`
-
-`    ``int data[maxSize];`
-
-`    ``int top;`
-
-`} SqStack;`
+```c
+typedef struct SqStack{
+    int data[maxSize];
+    int top;
+} SqStack;
+```
 
 ### 共享栈
 
@@ -57,13 +56,12 @@ n个不同元素进栈，出栈元素不同排序个数为（n个元素能构成
 
 **定义：**
 
-`typedef struct L``ink``Node{`
-
-`    ``int data;`
-
-`    ``struct L``ink``Node *next;`
-
-`} L``inkStack``;`
+```c
+typedef struct LinkNode{
+    int data;
+    struct LinkNode *next;
+} LinkStack;
+```
 
 ### 队列基本操作：
 
@@ -77,26 +75,21 @@ n个不同元素进栈，出栈元素不同排序个数为（n个元素能构成
 
 **定义：**
 
-`typedef struct {`
-
-`    ``int data[maxSize];`
-
-`    ``int front;``  `
-
-`    ``int rear;``  `
-
-`}SqQueue;`
+```c
+typedef struct {
+    int data[maxSize];
+    int front;
+    int rear;
+}SqQueue;
+```
 
 ### 用循环队列解决上述问题:
 
-`初始：``Q.front=Q.rear=0`
-`入队：``Q.rear=(Q.rear+1)%Maxsize`
-
-`出队：``Q.front=(Q.front+1)%Maxsize`
-
-`队长：``(Q.rear+Maxsize-Q.front)%Maxsize`
-
-`判空：``Q.front=Q.rear``（不一定是``0``），当队尾赶上队头，同样可作为队满条件。`
+- 初始：`Q.front=Q.rear=0`
+- 入队：`Q.rear=(Q.rear+1)%Maxsize`
+- 出队：`Q.front=(Q.front+1)%Maxsize`
+- 队长：`(Q.rear+Maxsize-Q.front)%Maxsize`
+- 判空：`Q.front=Q.rear`（不一定是 `0`），当队尾赶上队头，同样可作为队满条件。
 
 **判满：**
 
@@ -116,7 +109,7 @@ n个不同元素进栈，出栈元素不同排序个数为（n个元素能构成
 
 一般用带头结点的头+尾2个指针。
 
-`判空：``Q.front=NULL``或`` Q.rear==NULL``。`
+`判空：`Q.front=NULL` 或 `Q.rear==NULL`。`
 
 入队时，修改新建节点，并修改尾指针；
 
@@ -124,23 +117,21 @@ n个不同元素进栈，出栈元素不同排序个数为（n个元素能构成
 
 **队结点类型定义：**
 
-`typedef struct QNode {`
-
-`    ``int data;``  `
-
-`    ``struct QNode *next;``   `
-
-`}QNode;`
+```c
+typedef struct QNode {
+    int data;
+    struct QNode *next;
+}QNode;
+```
 
 **链式队列定义：**
 
-`typedef struct {`
-
-`    ``QNode *front;``  `
-
-`    ``QNode *rear;`
-
-`}LiQueue;`
+```c
+typedef struct {
+    QNode *front;
+    QNode *rear;
+}LiQueue;
+```
 
 ### 双端队列
 
@@ -166,77 +157,47 @@ push时，将元素先入输入栈，pop出队时，若输出栈非空，则将�
 
 **代码：**
 
-`Bool BracketsCheck(char *str){`
-
-`InitStack(S);`
-
-`int i=0;`
-
-`while(str[i]!='\0'){`
-
-`Switch(str[i]){`
-
-`Case '(': Push(S,'('); break;`
-
-`Case '[': Push(S,'['); break;`
-
-`Case '{': Push(S,'{'); break;`
-
-`Case ')': Pop(S,e);`
-
-`if(e!='(') return false;`
-
-`Break;`
-
-`Case ']': Pop(S,e);`
-
-`if(e!='[') return false;`
-
-`Break;`
-
-`Case '}': Pop(S,e);`
-
-`if(e!='{') return false;`
-
-`Break;`
-
-`Default;`
-
-`Break;`
-
-`}`
-
-`i++;`
-
-`}`
-
-`if(!isEmpty(S)){`
-
-`printf("``括号不匹配``\n");`
-
-`return false;`
-
-`}`
-
-`else{`
-
-`printf("``括号匹配``\n");`
-
-`return true;`
-
-`}`
-
-`}`
+```c
+Bool BracketsCheck(char *str){
+    InitStack(S);
+    int i=0;
+    while(str[i]!='\0'){
+        Switch(str[i]){
+            Case '(': Push(S,'('); break;
+            Case '[': Push(S,'['); break;
+            Case '{': Push(S,'{'); break;
+            Case ')': Pop(S,e);
+                if(e!='(') return false;
+                Break;
+            Case ']': Pop(S,e);
+                if(e!='[') return false;
+                Break;
+            Case '}': Pop(S,e);
+                if(e!='{') return false;
+                Break;
+            Default;
+                Break;
+        }
+        i++;
+    }
+    if(!isEmpty(S)){
+        printf("括号不匹配\n");
+        return false;
+    }
+    else{
+        printf("括号匹配\n");
+        return true;
+    }
+}
+```
 
 **中缀转后缀：**
 
-`1.``操作数直接加入后缀表达式；`
+1. 操作数直接加入后缀表达式；
+2. 运算符优先级高于栈顶入栈，左括号直接入栈；
+3. 优先级小于等于栈顶的运算符和右括号，依次弹出栈顶，直到栈顶运算符优先级低于它或者弹出左括号为止，再入栈；
 
-`2.``运算符优先级``高``于栈顶入栈，左括号直接入栈；`
-
-`3.``优先级``小于等于``栈顶的运算符和右括号，依次弹出栈顶，直到栈顶运算符优先级低于它或者弹出左括号为止，再入栈；`
-
-`最后剩下的出栈。检查方法可画二叉树，后序遍历即为后缀表达式。`
+最后剩下的出栈。检查方法可画二叉树，后序遍历即为后缀表达式。
 
 ![]({{ '/assets/notes/ds/image003.png' | relative_url }})
 

@@ -167,7 +167,7 @@ next_note_url: "/notes/db/02-mysql-postgresql-comparison/"
             - 查询条件和排序方向一致
         - 后端sql语句带上cursor
         
-        ```jsx
+        ```sql
         SELECT id, title, created_at
         FROM posts
         WHERE user_id = ?

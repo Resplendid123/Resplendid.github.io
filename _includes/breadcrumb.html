@@ -31,10 +31,21 @@
           {% endif %}
         {% endfor %}
         {% if child_category != '' %}
-          <span><a href="{{ '/categories/' | append: child_category | append: '/' | relative_url }}">{{ child_category }}</a></span>
+          {% if primary_category == 'awesome-notes' %}
+            <span><a href="{{ '/categories/awesome-notes/' | append: child_category | append: '/' | relative_url }}">{{ child_category }}</a></span>
+          {% else %}
+            <span><a href="{{ '/categories/' | append: child_category | append: '/' | relative_url }}">{{ child_category }}</a></span>
+          {% endif %}
         {% endif %}
       {% endif %}
       <span>{{ page.title | default: site.title }}</span>
+    {% elsif page.url == '/categories/awesome-notes/' %}
+      <span><a href="{{ '/categories/' | relative_url }}">Categories</a></span>
+      <span>Awesome Notes</span>
+    {% elsif page.chapter_slug %}
+      <span><a href="{{ '/categories/' | relative_url }}">Categories</a></span>
+      <span><a href="{{ '/categories/awesome-notes/' | relative_url }}">awesome-notes</a></span>
+      <span>{{ page.chapter_slug }}</span>
     {% elsif page.category %}
       <span><a href="{{ '/categories/' | relative_url }}">Categories</a></span>
       <span>{{ page.category }}</span>

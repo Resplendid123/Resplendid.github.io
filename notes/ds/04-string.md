@@ -34,25 +34,23 @@ toc:
 
 **定义：**
 
-`typedef struct {`
-
-`    ``char str[maxSize+1];``  ``// ``多出一个``'\0'``作为结束标记`
-
-`    ``int length;`
-
-`}``S``Str;`
+```c
+typedef struct {
+    char str[maxSize+1]; // 多出一个 '\0' 作为结束标记
+    int length;
+}SString;
+```
 
 **堆分配：**
 
 **定义：**
 
-`typedef struct {`
-
-`    ``char *ch;``  ``// ``指向动态分配存储区首地址的字符指针`
-
-`    ``int length;``  `
-
-`}``H``Str;`
+```c
+typedef struct {
+    char *ch; // 指向动态分配存储区首地址的字符指针
+    int length;
+}HString;
+```
 
 **块链存储:**
 
@@ -68,33 +66,22 @@ toc:
 
 **代码：**
 
-`int Index(Sstring S,Sstring T){``     ``//``主串``S``，模式串``T`
-
-`int i=1;j=1;`
-
-`while(i<=S.length &&j<=T.length){`
-
-`if(S.ch[i]==T.ch[j]){`
-
-`++i; ++j;`
-
-`}`
-
-`else{`
-
-`i=i-j+2;``     ``//``主串回溯到下一个位置，模式串从头开始`
-
-`j=1;`
-
-`}`
-
-`}`
-
-`if(j>T.length) return i-T.length;`
-
-`else return 0;`
-
-`}`
+```c
+int Index(Sstring S,Sstring T){ //主串 S，模式串 T
+    int i=1;j=1;
+    while(i<=S.length &&j<=T.length){
+        if(S.ch[i]==T.ch[j]){
+            ++i; ++j;
+        }
+        else{
+            i=i-j+2; //主串回溯到下一个位置，模式串从头开始
+            j=1;
+        }
+    }
+    if(j>T.length) return i-T.length;
+    else return 0;
+}
+```
 
 ### KMP：
 
@@ -122,73 +109,51 @@ toc:
 
 **求next数组算法实现：**
 
-`void get_next(Sstring T,int next[]){`
-
-`int i=1;j=0;`
-
-`next[1]=0;`
-
-`while(i<T.length){`
-
-`if(j==0||T.ch[i]==T.ch[j]){`
-
-`++i;++j;`
-
-`next[i]=j;``     ``//next[j+1]=next[j]+1`
-
-`}`
-
-`else`
-
-`j=next[j];`
-
-`}`
-
-`}`
+```c
+void get_next(Sstring T,int next[]){
+    int i=1;j=0;
+    next[1]=0;
+    while(i<T.length){
+        if(j==0||T.ch[i]==T.ch[j]){
+            ++i;++j;
+            next[i]=j; //next[j+1]=next[j]+1
+        }
+        else
+            j=next[j];
+    }
+}
+```
 
 **KMP算法实现：**
 
-`int Index_KMP(Sstring S,Sstring T){`
-
-`int i=1;j=1;`
-
-`int next[T.length+1];`
-
-`get_next(T,next);`
-
-`while(i<=S.length&&j<=T.length){`
-
-`if(j==0||S.ch[i]==S.ch[j]){`
-
-`++i;++j;`
-
-`}`
-
-`else`
-
-`j=next[j];`
-
-`}`
-
-`if(j>T.length) return i-T.length;`
-
-`else return 0;`
-
-`}`
+```c
+int Index_KMP(Sstring S,Sstring T){
+    int i=1;j=1;
+    int next[T.length+1];
+    get_next(T,next);
+    while(i<=S.length&&j<=T.length){
+        if(j==0||S.ch[i]==S.ch[j]){
+            ++i;++j;
+        }
+        else
+            j=next[j];
+    }
+    if(j>T.length) return i-T.length;
+    else return 0;
+}
+```
 
 **nextval数组：**
 
 但是上述算法仍然存在缺陷，当next\[j\]位字符和j位字符相等时，匹配失败时将重复比较仍会失败的相同字符。例如第j位是a,当前主串的位是b，不符合找next\[j\]与b比较，next\[j\]这一位仍然和刚刚第j位一样是a，就会重复比较。因此不应该出现这样的情况，算法需要加一步出现相等情况时，递归修正next\[next\[j\]\]直至不相等为止。
 
-`if(j==0||T.ch[i]==T.ch[j]){`
-
-`++i;++j;`
-
-`if(T.ch[i]!=T.ch[j]) nextval[i]=j;`
-
-`else nextval[i]=nextval[j];`
-
-`}`
+```c
+if(j==0||T.ch[i]==T.ch[j]){
+    ++i;++j;
+    if(T.ch[i]!=T.ch[j]) nextval[i]=j;
+    else nextval[i]=nextval[j];
+}
+```
 
 **手工计算next数组：**
 

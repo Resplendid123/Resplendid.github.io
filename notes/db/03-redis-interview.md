@@ -442,9 +442,9 @@ set底层实现：intset/dict
     - 条件：成员数量少于128，成员长度小于64B
     - listpack成对连续数组存储成员和score
 - skiplist（跳跃表） + dict（哈希表）：用于通用场景，以提供高效的查询和范围操作。
-    - skiplist 核心作用在于维护元素的有序性，支持高效的范围查询（如 ZRANGE, ZRANK）和插入/删除操作（平均 O(logN)）。
+    - skiplist 核心作用在于维护元素的有序性，支持高效的范围查询（如 ZRANGE, ZRANK）和插入/删除操作（平均 $O(logN)$）。
     - 查找过程就是顶层找到小于等于的节点，往下一层继续
-    - dict 核心作用在于提供 O(1) 时间复杂度的成员查询（如 ZSCORE 命令，直接根据 member 获取其 score）。
+    - dict 核心作用在于提供 $O(1)$ 时间复杂度的成员查询（如 ZSCORE 命令，直接根据 member 获取其 score）。
     - 跳表按score排序，dict按照member索引，二者通过同一个指针共享元素
     - skiplist插入过程
         - 先从顶层开始查询≥score节点的前驱节点
@@ -586,7 +586,7 @@ HyperLogLog 用来做**海量数据的去重计数**，也就是基数统计。
 
 因此可以近似认为：
 
-`N ≈ 2^k`
+$N \approx 2^k$
 
 ### Redis 中是怎么做的？
 
@@ -619,7 +619,7 @@ Redis 会把数据分到 **16384 个桶** 中：
 
 最常见方式：
 
-```
+```bash
 加锁：SET lock_key unique_value NX PX 30000
 解锁：先校验 unique_value，再删除 key
 ```
@@ -633,7 +633,7 @@ Redis 会把数据分到 **16384 个桶** 中：
 
 所以更推荐：
 
-```
+```bash
 SET key value NX EX/PX ttl
 ```
 

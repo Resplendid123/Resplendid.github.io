@@ -94,7 +94,7 @@ make:专为slice,map,channel返回的是初始完的值
 ## Golang 类型断言
 {: #go-type-assertion }
 
-```jsx
+```go
 接口类型存储的是动态类型和动态值，编译器无法访问其字段，当不确定该类型时，可以使用断言来检查
 var x interface{} = 10 //interface持有一个int类型的值
 y := x.(int) //断言后y是x中int的拷贝
@@ -139,7 +139,7 @@ Golang由于类型可以组合嵌入类型，代码侵入性低，比如第三�
 - 数组切片越界
 - 空指针解引用
 
-```jsx
+```go
 var p *int //声明不分配内存
 fmt.Println(*p)
 ```
@@ -164,7 +164,7 @@ defer的执行时机是在包含该defer语句的函数最后执行的也包括r
 
 普通函数和匿名函数的流程是一样的
 
-```jsx
+```go
 package main
 
 func main() {
@@ -302,7 +302,7 @@ func escape5() {
 
 #### 6. 跨Go routine传递
 
-```jsx
+```go
 func goroutine() {
     x := 10
     go func() {
@@ -344,7 +344,7 @@ map delete时只会标记为空，不删除物理内存。
 
 - 使用sync.Mutex
 
-```jsx
+```go
 type SafeMap struct {
     mu sync.RWMutex
     m  map[string]int
@@ -353,7 +353,7 @@ type SafeMap struct {
 
 - 使用sync.Map
 
-```jsx
+```go
 func main() {
     var sm sync.Map
     
@@ -369,7 +369,7 @@ func main() {
 
 - 使用分片Map
 
-```jsx
+```go
 type Shard struct {
     mu sync.RWMutex
     m  map[string]int
@@ -382,7 +382,7 @@ type ShardedMap struct {
 
 - sync.Map读写流程
     
-    ```jsx
+    ```go
     type Map struct {
     	mu Mutex  // 用于保护 dirty map 和其他需要同步的操作。
     	read atomic.Pointer[readOnly] // 存储当前 Map 的只读部分，主要用于高效的并发读取操作。
@@ -426,7 +426,7 @@ type ShardedMap struct {
     - 若空，则直接写入；若非空，则将该key所属桶先迁移到新桶。
 - 数据结构
 
-```jsx
+```go
 type hmap struct {
     count     int    // map 中元素的个数，len() 返回这个值
     flags     uint8  // 状态标志（如是否正在写入）
@@ -569,7 +569,7 @@ runtime.numCPU
 
 大数组值传递效率低，但是切片用个指针就能传递，作为函数参数能接受任意长度的数组。
 
-```jsx
+```go
 切片是对数组的引用
 typedef slice struct{
 	array unsafe.Pointer
@@ -735,7 +735,7 @@ append操作相当于在数组索引位置插入，后续元素需要移动
 
 - 数据结构
 
-```jsx
+```go
 type Mutex struct {
    state int32  // 锁的状态
    sema  uint32 // 信号量
@@ -765,7 +765,7 @@ const (
 
 - sync.once通过两次检查done==0，第一次是快速判断，第二次加锁检查函数是否执行过了
 
-```jsx
+```go
 type Singleton struct{}
 
 var (
@@ -796,7 +796,7 @@ func main() {
 - errGroup是waitGroup的升级，不需要手动处理错误传递和取消信号，能够自动传播错误，一旦有错误，带context其余任务自动取消，不带context就不会取消其他任务，wait方法会返回第一个任务的错误
 - eg：
     
-    ```jsx
+    ```go
     g, ctx := errgroup.WithContext(context.Background())
     
     if err := g.Wait(); err != nil {

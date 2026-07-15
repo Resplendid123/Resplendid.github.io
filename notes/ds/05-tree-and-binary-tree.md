@@ -79,15 +79,13 @@ n个结点的二叉链表中，含有n+1个空链域。利用这些空指针可�
 
 **定义：**
 
-`typedef struct BTNode {`
-
-`    ``char data;``   `
-
-`    ``struct BTNode *lchild;``  `
-
-`    ``struct BTNode *rchild;``  `
-
-`}BTNode``,*BTree``;`
+```c
+typedef struct BTNode {
+    char data;
+    struct BTNode *lchild;
+    struct BTNode *rchild;
+}BTNode,*BTree;
+```
 
 ### 二叉树的遍历：
 
@@ -101,99 +99,67 @@ n个结点的二叉链表中，含有n+1个空链域。利用这些空指针可�
 
 **递归：**
 
-`void preorder(BTNode *p) {`
-
-`    ``if (p != nullptr) {``  `
-
-`        ``printf("%c ", p->data);`
-
-`        ``preorder(p->lchild);`
-
-`        ``preorder(p->rchild);`
-
-`    ``}`
-
-`}`
+```c
+void preorder(BTNode *p) {
+    if (p != nullptr) {
+        printf("%c ", p->data);
+        preorder(p->lchild);
+        preorder(p->rchild);
+    }
+}
+```
 
 **非递归：**
 
-`void preorder``2``(BTree T) {`
-
-`InitStack(S);Btree p=T;`
-
-`While (p || !isEmpty(S)) {`
-
-`if`` (p){`
-
-`printf("%c",p->data);`
-
-`Push(S,p);`
-
-`p=``p->lchild``;`
-
-`}`
-
-`else{`
-
-`Pop(S,p);`
-
-`p=``p->rchild``;`
-
-`}`
-
-`}`
-
-`}`
+```c
+void preorder2(BTree T) {
+    InitStack(S);Btree p=T;
+    While (p || !isEmpty(S)) {
+        if (p){
+            printf("%c",p->data);
+            Push(S,p);
+            p=p->lchild;
+        }
+        else{
+            Pop(S,p);
+            p=p->rchild;
+        }
+    }
+}
+```
 
 **中序遍历：**
 
 **递归：**
 
-`void inorder(BTNode *p) {`
-
-`    ``if (p != nullptr) {`
-
-`        ``inorder(p->lchild);`
-
-`        ``printf("%c ", p->data);`
-
-`        ``inorder(p->rchild);`
-
-`    ``}`
-
-`}`
+```c
+void inorder(BTNode *p) {
+    if (p != nullptr) {
+        inorder(p->lchild);
+        printf("%c ", p->data);
+        inorder(p->rchild);
+    }
+}
+```
 
 **非递归：**
 
-`void Inorder``2``(BTree T) {`
-
-`InitStack(S);Btree p=T;`
-
-`While (p || !isEmpty(S)) {`
-
-`if`` (p){`
-
-`Push(S,p);`
-
-`p=``p->lchild``;`
-
-`}`
-
-`else{`
-
-`Pop(S,p);`
-
-`printf("%c",p->data);`
-
-`p=``p->rchild``;`
-
-`}`
-
-`}`
-
-`}`
-
-` `
+```c
+void Inorder2(BTree T) {
+    InitStack(S);Btree p=T;
+    While (p || !isEmpty(S)) {
+        if (p){
+            Push(S,p);
+            p=p->lchild;
+        }
+        else{
+            Pop(S,p);
+            printf("%c",p->data);
+            p=p->rchild;
+        }
+    }
+}
+```
 
 **后序遍历：**
 
@@ -201,99 +167,63 @@ n个结点的二叉链表中，含有n+1个空链域。利用这些空指针可�
 
 **递归：**
 
-`void postorder(BTNode *p) {`
-
-`    ``if (p != nullptr) {`
-
-`        ``postorder(p->lchild);`
-
-`        ``postorder(p->rchild);`
-
-`        ``printf("%c ", p->data);`
-
-`    ``}`
-
-`}`
+```c
+void postorder(BTNode *p) {
+    if (p != nullptr) {
+        postorder(p->lchild);
+        postorder(p->rchild);
+        printf("%c ", p->data);
+    }
+}
+```
 
 **非递归：**
 
-`void postorderNonrecursion(BTNode *bt) {`
-
-`    ``if (bt != nullptr) {`
-
-`        ``BTNode *Stack1[maxSize]; int top1 = -1;`
-
-`        ``BTNode *Stack2[maxSize]; int top2 = -1;``  `
-
-`        ``BTNode *p;`
-
-`        ``Stack1[++top1] = bt;`
-
-`        ``while (top1 != -1) {`
-
-`            ``p = Stack1[top1--];`
-
-`            ``Stack2[++top2] = p;``  ``// ``每一次入栈是中左右，出栈顺序是中右左`
-
-`            ``if (p->lchild) {`
-
-`                ``Stack1[++top1] = p->lchild;`
-
-`            ``}`
-
-`            ``if (p->rchild) {`
-
-`                ``Stack1[++top1] = p->rchild;`
-
-`            ``}`
-
-`        ``}`
-
-`        ``// ``循环结束，栈``2``中是逆后序遍历`
-
-`        ``while (top2 != -1) {`
-
-`            ``p = Stack2[top2--];`
-
-`            ``printf("%c\n", p->data);`
-
-`        ``}`
-
-`    ``}`
-
-`}`
+```c
+void postorderNonrecursion(BTNode *bt) {
+    if (bt != nullptr) {
+        BTNode *Stack1[maxSize]; int top1 = -1;
+        BTNode *Stack2[maxSize]; int top2 = -1;
+        BTNode *p;
+        Stack1[++top1] = bt;
+        while (top1 != -1) {
+            p = Stack1[top1--];
+            Stack2[++top2] = p; // 每一次入栈是中左右，出栈顺序是中右左
+            if (p->lchild) {
+                Stack1[++top1] = p->lchild;
+            }
+            if (p->rchild) {
+                Stack1[++top1] = p->rchild;
+            }
+        }
+        // 循环结束，栈2中是逆后序遍历
+        while (top2 != -1) {
+            p = Stack2[top2--];
+            printf("%c\n", p->data);
+        }
+    }
+}
+```
 
 **层次遍历：**
 
-`void LevelOrder(BTree T){`
-
-`InitQueue(Q);`
-
-`BTree p;`
-
-`EnQueue(Q,T);`
-
-`while(!isEmpty(Q)){`
-
-`DeQueue(Q,p);`
-
-`printf("%c",p->data);`
-
-`if(p->lchild!=null){`
-
-`EnQueue(Q,p->lchild);`
-
-`}`
-
-`if(p->rchild!=null){`
-
-`EnQueue(Q,p->rchild);`
-
-`}`
-
-`}`
-
-`}`
+```c
+void LevelOrder(BTree T){
+    InitQueue(Q);
+    BTree p;
+    EnQueue(Q,T);
+    while(!isEmpty(Q)){
+        DeQueue(Q,p);
+        printf("%c",p->data);
+        if(p->lchild!=null){
+            EnQueue(Q,p->lchild);
+        }
+        if(p->rchild!=null){
+            EnQueue(Q,p->rchild);
+        }
+    }
+}
+```
 
 ## 线索二叉树：
 {: #section-1 }
@@ -302,69 +232,43 @@ n个结点的二叉链表中，含有n+1个空链域。利用这些空指针可�
 
 **定义：**
 
-`typedef struct TBTNode{`
-
-`    ``char data;`
-
-`    ``int ltag, rtag;``        ``//tag==0``表示孩子；``tag==1``表示线索`
-
-`    ``struct TBTNode *lchild;`
-
-`    ``struct TBTNode *rchild;`
-
-`}TBTNode;`
-
-` `
+```c
+typedef struct TBTNode{
+    char data;
+    int ltag, rtag; //tag==0表示孩子；tag==1表示线索
+    struct TBTNode *lchild;
+    struct TBTNode *rchild;
+}TBTNode;
+```
 
 ### 线索化递归算法：
 
-`void CreateInThread(ThreadTree T){`
+```c
+void CreateInThread(ThreadTree T){
+    ThreadTree pre=Null;
+    if(T!=Null){
+        InThread(T,pre);
+        pre->rchild=null; //处理遍历的最后一个结点
+        pre->rtag=1;
+    }
+}
 
-`ThreadTree pre=Null;`
-
-`if(T!=Null){`
-
-`InThread(T,pre);`
-
-`pre->rchild=null;``      ``//``处理遍历的最后一个结点`
-
-`pre->rtag=1;`
-
-`}`
-
-`}`
-
-`void InThread(ThreadTree &p,ThreadTree &pre){`
-
-`if(p!=NULL){`
-
-`InThread(p->lchild,pre);`
-
-`if(p->lchild==NULL){`
-
-`p->lchild=pre;``     ``//``建立当前结点的前驱线索`
-
-`p->ltag=1;`
-
-`}`
-
-`if(pre!=NULL&&pre->rchild==NULL){``     ``//``前驱结点非空且其右子树为空`
-
-`pre->rchild=p;``     ``//``建立前驱结点的后继线索`
-
-`pre->rtag=1;`
-
-`}`
-
-`pre=p;`
-
-`InThread(p->rchild,pre);`
-
-`}`
-
-`}`
-
-` `
+void InThread(ThreadTree &p,ThreadTree &pre){
+    if(p!=NULL){
+        InThread(p->lchild,pre);
+        if(p->lchild==NULL){
+            p->lchild=pre; //建立当前结点的前驱线索
+            p->ltag=1;
+        }
+        if(pre!=NULL&&pre->rchild==NULL){ //前驱结点非空且其右子树为空
+            pre->rchild=p; //建立前驱结点的后继线索
+            pre->rtag=1;
+        }
+        pre=p;
+        InThread(p->rchild,pre);
+    }
+}
+```
 
 中序遍历可以增加一个头结点，让其左指针指向根节点，右指针指向最后遍历的结点。同时让第一个结点的左指针和最后一个结点的右指针指向头结点。可以双向遍历线索二叉树。
 
@@ -374,33 +278,30 @@ n个结点的二叉链表中，含有n+1个空链域。利用这些空指针可�
 
 **最左下结点：依次往它的左孩子找就是。**
 
-`ThreadNode *FirstNode(ThreadNode *p){`
-
-`while(p->ltag==0) p=p->lchild;`
-
-`return p;`
-
-`}`
+```c
+ThreadNode *FirstNode(ThreadNode *p){
+    while(p->ltag==0) p=p->lchild;
+    return p;
+}
+```
 
 **后继：如果右孩子tag为1，那么指向就是tag；若有右孩子，那么右子树的最左下结点就是其后继。**
 
-`ThreadNode *NextNode(ThreadNode *p){`
-
-`if(p->rtag==0) return FirstNode(p->rchild);`
-
-`else return p->rchild;`
-
-`}`
+```c
+ThreadNode *NextNode(ThreadNode *p){
+    if(p->rtag==0) return FirstNode(p->rchild);
+    else return p->rchild;
+}
+```
 
 **不含头结点的中序遍历：**
 
-`void Inorder(ThreadNode *T){`
-
-`for(Threadnode *p=FirstNode(T);p!=NULL;p=p->NextNode(p))`
-
-`printf("%c",p->data);`
-
-`}`
+```c
+void Inorder(ThreadNode *T){
+    for(Threadnode *p=FirstNode(T);p!=NULL;p=p->NextNode(p))
+        printf("%c",p->data);
+}
+```
 
 ### 先序遍历：
 
@@ -440,15 +341,13 @@ n个结点的二叉链表中，含有n+1个空链域。利用这些空指针可�
 
 **定义：**
 
-`typedef struct ``CS``Node {`
-
-`    ``char data;``   `
-
-`    ``struct ``CS``Node *``firstC``hild;``  `
-
-`    ``struct ``CS``Node *``nextSibling``;``  `
-
-`}``CS``Node``,*CSTree``;`
+```c
+typedef struct CSNode {
+    char data;
+    struct CSNode *firstChild;
+    struct CSNode *nextSibling;
+}CSNode,*CSTree;
+```
 
 ### 树转二叉树：
 
@@ -508,15 +407,13 @@ WPL树的带权路径长度=树中所有叶结点的带权路径长度之和=所
 
 **代码：**
 
-`int Find(int S[],int x){`
-
-`while(S[x]>=0)`
-
-`x=S[x];`
-
-`return x;`
-
-`}`
+```c
+int Find(int S[],int x){
+    while(S[x]>=0)
+        x=S[x];
+    return x;
+}
+```
 
 **UNION：**
 
@@ -524,15 +421,12 @@ WPL树的带权路径长度=树中所有叶结点的带权路径长度之和=所
 
 **代码：**
 
-`int Union(int S[],int x1,int x2){`
-
-`if(Find(x1)==Find(x2)) return;`
-
-`S[Find(x2)]=Find(x1);`
-
-`}`
-
-` `
+```c
+int Union(int S[],int x1,int x2){
+    if(Find(x1)==Find(x2)) return;
+    S[Find(x2)]=Find(x1);
+}
+```
 
 **优化1：小树合并到大树**
 
@@ -540,27 +434,19 @@ WPL树的带权路径长度=树中所有叶结点的带权路径长度之和=所
 
 **代码：**
 
-`void Union(int S[],int Root1,int Root2){`
-
-`if(Root1==Root2) return;`
-
-`if(S[Root2]>S[Root1]){`
-
-`S[Root1]+=S[Root2];`
-
-`S[Root2]=Root1;`
-
-`}`
-
-`else{`
-
-`S[Root2]+=S[Root1];`
-
-`S[Root1]=Root2;`
-
-`}`
-
-`}`
+```c
+void Union(int S[],int Root1,int Root2){
+    if(Root1==Root2) return;
+    if(S[Root2]>S[Root1]){
+        S[Root1]+=S[Root2];
+        S[Root2]=Root1;
+    }
+    else{
+        S[Root2]+=S[Root1];
+        S[Root1]=Root2;
+    }
+}
+```
 
 **优化2：压缩路径**
 
@@ -568,27 +454,19 @@ WPL树的带权路径长度=树中所有叶结点的带权路径长度之和=所
 
 **代码：**
 
-`int Find(int S[],int x){`
-
-`int root=x;`
-
-`while(S[root]>=0)``     ``//``原因在于存在路径上的元素非根但大于``0`
-
-`root=S[root];`
-
-`while(x!=root){`
-
-`int temp=S[x];``  ``//``暂记非根父节点`
-
-`S[x]=root;``   ``//``本节点变成根的孩子`
-
-`x=temp;``   ``//``从父节点开始继续向上遍历`
-
-`}`
-
-`return root;`
-
-`}`
+```c
+int Find(int S[],int x){
+    int root=x;
+    while(S[root]>=0) //原因在于存在路径上的元素非根但大于0
+        root=S[root];
+    while(x!=root){
+        int temp=S[x]; //暂记非根父节点
+        S[x]=root; //本节点变成根的孩子
+        x=temp; //从父节点开始继续向上遍历
+    }
+    return root;
+}
+```
 
 应用：克鲁斯卡尔检测环路，无向图连通性，无向图是否有环。
 
@@ -596,232 +474,133 @@ WPL树的带权路径长度=树中所有叶结点的带权路径长度之和=所
 
 **DFS:**
 
-`void DFS(MGragh G``，``int i){`
+```c
+void DFS(MGragh G, int i){
+    printf("%d",G.vex[i].no)
+    visited[i]=1;
+    for(j=0;j<G.vexnum;j++){
+        if(visited[j]==0 && G.edge[i][j]==1){
+            DFS(G,j);
+        }
+    }
+}
+```
 
-`printf("%d",G.vex[i].no)`
-
-`visited[i]=1;`
-
-`for(j=0;j<G.vexnum;j++){`
-
-`if(visited[j]==0 && G.edge[i][j]==1){`
-
-`DFS(G,j);`
-
-`}`
-
-`}`
-
-`}`
-
-` `
-
-`bool visited[MAX_VERTEX_NUM];`
-
-`void DFSTraverse(Gragh G){`
-
-`for(i=0;i<G.vexnum;++i){`
-
-`visited[i]=0;`
-
-`}`
-
-`bool flag=false;`
-
-`int c``ount = 0;`
-
-`DFS(G,i); //``无向图判断连通只需从一个顶点调用一次``DFS`
-
-`if(``c``ount == ``G.vexnum``)`` ``flag = true;                                `
-
-`return flag;`
-
-`}`
-
-` `
+```c
+bool visited[MAX_VERTEX_NUM];
+void DFSTraverse(Gragh G){
+    for(i=0;i<G.vexnum;++i){
+        visited[i]=0;
+    }
+    bool flag=false;
+    int count = 0;
+    DFS(G,i); //无向图判断连通只需从一个顶点调用一次DFS
+    if(count == G.vexnum) flag = true;
+    return flag;
+}
+```
 
 **并查集：**
 
-`#include <iostream>`
+```cpp
+#include <iostream>
+#include <vector>
+```
 
-`#include <vector>`
+```cpp
+using namespace std;
 
-`using namespace std;`
+#define MAX_NODES 1000
 
-` `
+int parent[MAX_NODES];
 
-`#define MAX_NODES 1000``  `
+int Find(int x) {
+    if (parent[x] < 0) {
+        return x;
+    } else {
+        parent[x] = Find(parent[x]);
+        return parent[x];
+    }
+}
 
-`int parent[MAX_NODES]; `
+void Union(int x, int y) {
+    int rootX = Find(x);
+    int rootY = Find(y);
+    if (rootX != rootY) {
+        if (parent[rootX] < parent[rootY]) {
+            parent[rootX] += parent[rootY];
+            parent[rootY] = rootX;
+        } else {
+            parent[rootY] += parent[rootX];
+            parent[rootX] = rootY;
+        }
+    }
+}
 
-` `
+bool isGraphConnected(int n, Graph G) {
+    for (int i = 0; i < n; i++) {
+        parent[i] = -1;
+    }
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            if (adj[i][j] == 1) {
+                Union(i, j);
+                if(!Union(parent, u, v)) {
+                    return true; // 如果无法合并，说明有环
+                }
+            }
+        }
+    }
+    // 判断是否是连通图
+    int root = Find(0);
+    for (int i = 1; i < n; i++) {
+        if (Find(i) != root) {
+            return false;
+        }
+    }
+    return true;
+}
+```
 
-`int Find(int x) {`
-
-`    ``if (parent[x] < 0) {`
-
-`        ``return x;``  `
-
-`    ``} else {`
-
-`        ``parent[x] = Find(parent[x]);``  `
-
-`        ``return parent[x];`
-
-`    ``}`
-
-`}`
-
-` `
-
-`void Union(int x, int y) {`
-
-`    ``int rootX = Find(x);`
-
-`    ``int rootY = Find(y);`
-
-`    ``if (rootX != rootY) {`
-
-`        ``if (parent[rootX] < parent[rootY]) { `
-
-`            ``parent[rootX] += parent[rootY];`
-
-`            ``parent[rootY] = rootX;`
-
-`        ``} else {`
-
-`            ``parent[rootY] += parent[rootX];`
-
-`            ``parent[rootX] = rootY;`
-
-`        ``}`
-
-`    ``}`
-
-`}`
-
-` `
-
-`bool isGraphConnected(int n, ``Graph G``) {`
-
-`    ``for (int i = 0; i < n; i++) {`
-
-`        ``parent[i] = -1;`
-
-`    ``}`
-
-`    ``for (int i = 0; i < n; i++) {`
-
-`        ``for (int j = 0; j < n; j++) {`
-
-`            ``if (adj[i][j] == 1) {``  `
-
-`                ``Union(i, j);`
-
-`   ``if(!Union(parent, u, v)) { `
-
-`      ``return true;// ``如果无法合并，说明有环 `
-
-` ``  ``}`
-
-`            ``}`
-
-`        ``}`
-
-`    ``}`
-
-`//``判断是否是连通图`
-
-`    ``int root = Find(0);``  `
-
-`    ``for (int i = 1; i < n; i++) {`
-
-`        ``if (Find(i) != root) {`
-
-`            ``return false; `
-
-`        ``}`
-
-`    ``}`
-
-`    ``return true;``  `
-
-` `
-
-` ``   ``//``统计连通分量的数量`
-
-`    ``int count = 0;`
-
-`    ``for (int i = 0; i < n; i++) {`
-
-`        ``if (parent[i] < 0) {``  `
-
-`            ``count++;`
-
-`        ``}`
-
-`    ``}`
-
-` `
-
-`}`
-
-` `
+```cpp
+// 统计连通分量的数量
+int count = 0;
+for (int i = 0; i < n; i++) {
+    if (parent[i] < 0) {
+        count++;
+    }
+}
+```
 
 **Kruskal算法：**
 
-`void getEdges(int Graph[][]){`
+```cpp
+void getEdges(int Graph[][]){
+    vector<Edge> edges;
+    for (int i = 0; i < n; i++) {
+        for (int j = i + 1; j < n; j++) {
+            if (graph[i][j] != 0) {
+                edges.push_back({i, j, graph[i][j]});
+            }
+        }
+    }
+}
 
-`vector<Edge> edges;`
-
-`for (int i = 0; i < n; i++) {`
-
-`for (int j = i + 1; j < n; j++) { `
-
-`if (graph[i][j] != 0) { `
-
-`edges.push_back({i, j, graph[i][j]});`
-
-`}`
-
-`}`
-
-`}`
-
-`}`
-
-`int Kruskal(int n, vector<Edge>& edges) {`
-
-`for (int i = 0; i < n; i++) {`
-
-`        ``parent[i] = -1;`
-
-`    ``}`
-
-`    ``sort(edges.begin(), edges.end());`
-
-`    ``int mstWeight = 0;``  `
-
-`    ``int edgeCount = 0;``  `
-
-`for ``(``const auto& edge : sortedEdges) {`
-
-`if (Find(edge.u) != Find(edge.v)) { `
-
-`Union(edge.u, edge.v);``          `
-
-`mstWeight += edge.w;``           `
-
-`edgeCount++;``                    `
-
-`if (edgeCount == n - 1) break;`
-
-`}`
-
-`}`
-
-`return mstWeight;`
-
-`}`
-
-` `
+int Kruskal(int n, vector<Edge>& edges) {
+    for (int i = 0; i < n; i++) {
+        parent[i] = -1;
+    }
+    sort(edges.begin(), edges.end());
+    int mstWeight = 0;
+    int edgeCount = 0;
+    for (const auto& edge : sortedEdges) {
+        if (Find(edge.u) != Find(edge.v)) {
+            Union(edge.u, edge.v);
+            mstWeight += edge.w;
+            edgeCount++;
+            if (edgeCount == n - 1) break;
+        }
+    }
+    return mstWeight;
+}
+```

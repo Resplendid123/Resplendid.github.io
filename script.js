@@ -72,6 +72,14 @@ sidebarTrigger?.addEventListener("click", () => {
   body.classList.add("sidebar-display");
 });
 
+// Category titles sit inside <summary> elements. Stop the summary toggle from
+// swallowing a title click so the category link always follows its URL.
+document.querySelectorAll(".categories .category-title").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.stopPropagation();
+  });
+});
+
 mask?.addEventListener("click", () => {
   body.classList.remove("sidebar-display");
 });

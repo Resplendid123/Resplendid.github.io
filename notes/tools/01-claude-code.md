@@ -65,7 +65,7 @@ toc:
     - 已加载的记忆文件路径集合
     - 代码示例
         
-        ```jsx
+```ts
         interface QueryEngineConfig {
           // ========== 第一层：基础设施（绝对不可变） ==========
           infrastructure: {
@@ -149,7 +149,7 @@ toc:
             replayUserMessages?: boolean
           }
         }
-        ```
+```
         
 - 入口
     - 用户消息
@@ -415,10 +415,11 @@ toc:
         - minMessages保留消息下限
     - 第三层，Full Compact 给专门的压缩Agent，提示词如下
         
-        ```jsx
+```text
         不要使用 Read、Bash、Grep、Glob、Edit、Write 或任何其他工具。
         上面的对话中已经包含了你需要的所有上下文。
         工具调用将被拒绝，并且会浪费你唯一的回合——你将无法完成任务。
+```
         你的整个回复必须是纯文本：一个 <analysis> 块，然后是一个 <summary> 块。
         ```
         
@@ -431,6 +432,7 @@ toc:
         - 待完成任务
         - 当前进行的工作
         - 可选的下一步
+        ```
     - Partial Compact，压缩某个message之前/后，前者prompt cache失效
     - 失败重试时，精确丢弃头部消息，直到满足缺口
 - 文件缓存
